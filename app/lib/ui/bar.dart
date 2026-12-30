@@ -65,7 +65,7 @@ class _Now extends StatelessWidget {
         shrink: .98,
         child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(t.named(r.lang), maxLines: 1, overflow: TextOverflow.ellipsis, style: context.type_(18, w: 600, height: 1.25)),
-          Text(where, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.type_(14, color: C.soft, height: 1.25, digits: true)),
+          Text(where, maxLines: 1, overflow: TextOverflow.ellipsis, style: context.type_(14, color: C.soft, height: 1.25)),
         ]));
   }
 }

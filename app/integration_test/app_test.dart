@@ -77,10 +77,15 @@ void main() {
     expect(await until(() => r.q.v == 1, 15), true, reason: 'the first verse follows the opening');
     expect(await until(() => r.q.v == 2, 15), true, reason: 'the second verse follows');
     await shot('02-listening');
-    final v = r.q.v;
-    await t.fling(find.byType(app.Home), const Offset(0, -300), 1500);
-    expect(await until(() => r.q.v > v && r.sound.position > .3 && r.on, 15), true, reason: 'the recitation goes on after a swipe');
-    expect(r.sound.duration, closeTo(r.q.len, 1), reason: 'and it is the recording of the verse on the screen');
+    // Three times: a swipe after the app has gone on by itself moves one verse, on the screen and in the recitation.
+    for (var n = 0; n < 3; n++) {
+      final before = r.pos;
+      expect(await until(() => r.pos == before + 1 && r.sound.position > .8 && r.sound.position < 2 || r.pos > before + 1, 40), true, reason: 'goes on by itself');
+      final v = r.pos;
+      await t.fling(find.byType(app.Home), const Offset(0, -300), 1500);
+      expect(await until(() => r.pos > v && r.on && r.sound.position > .3 && ((r.sound.duration ?? 0) - r.q.len).abs() < .05, 15), true, reason: 'the recording of the verse on the screen plays after a swipe');
+      expect(r.pos, v + 1);
+    }
     await tap('Pause');
     expect(r.sound.playing, false);
     r.go(r.quran.at['2:255']!);

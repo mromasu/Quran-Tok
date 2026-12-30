@@ -40,7 +40,7 @@ class Stream1 extends Sound {
   Stream1(this.panel) {
     _p.sequenceStateStream.listen((s) {
       final id = s.currentSource?.tag;
-      if (id == null || id == _cur) return;
+      if (_loading || id == null || id == _cur) return;
       if (id == _next) {
         _cur = _next;
         _next = null;
@@ -69,6 +69,9 @@ class Stream1 extends Sound {
   Object? _cur, _next;
   int? _then;
   bool _want = false;
+
+  /// While a new list is set, the player still names the place in the old one, which must not pass for the next verse.
+  bool _loading = false;
   Future<void> _last = Future.value();
 
   // Changes to the list go one after another.
@@ -84,13 +87,17 @@ class Stream1 extends Sound {
     _want = true;
     return _do(() async {
       if (my != _turn) return;
+      _loading = true;
       try {
         await _p.setAudioSources([_file(n, a), if (b != null) _file(then!, b)], initialIndex: 0, initialPosition: Duration(milliseconds: (at * 1000).round()));
+        _loading = false;
         if (my == _turn && _want) unawaited(_p.play());
       } on PlayerInterruptedException {
         return;
       } catch (_) {
         if (my == _turn) onError?.call();
+      } finally {
+        _loading = false;
       }
     });
   }

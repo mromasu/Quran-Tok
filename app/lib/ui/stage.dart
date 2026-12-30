@@ -52,7 +52,7 @@ class Stage extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(horizontal: 11),
                               decoration: BoxDecoration(color: r.feed ? C.hot : const Color(0x00ff9a86), borderRadius: BorderRadius.circular(16), border: Border.all(color: r.feed ? C.hot : const Color(0x4dffffff))),
                               child: Center(widthFactor: 1, child: Text(i['forYou'], maxLines: 1, style: context.type_(14, w: r.feed ? 600 : 400, color: r.feed ? C.land : dim))))))))),
-      if (r.feed) Positioned(top: up + (shape.short ? 42 : 44), left: 16, right: 16, child: IgnorePointer(child: _Tag(r.tag))),
+      if (r.feed) Positioned(top: up + (shape.short ? 42 : 48), left: 16, right: 16, child: IgnorePointer(child: _Tag(r.tag))),
       Positioned(
           top: up,
           left: 8,
