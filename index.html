@@ -14,7 +14,7 @@
 @font-face{font-family:"Readex Pro";src:url(f/readex-latin-ext.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Readex Pro";src:url(f/readex-latin.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Hafs;src:url(hafs.ttf);font-display:swap}
-:root{color-scheme:dark;--ink:#fdf1ee;--soft:#dcb9bd;--land:#2c0f1c;--bar:#1b0811;--line:#ffffff2b;--hot:#ff9a86;--cut:8%;--t:48px;--b:26px;--f:"Readex Pro",system-ui,sans-serif}
+:root{color-scheme:dark;--ink:#fdf1ee;--soft:#dcb9bd;--land:#2c0f1c;--bar:#1b0811;--line:#ffffff2b;--hot:#ff9a86;--cut:8%;--t:50px;--b:64px;--f:"Readex Pro",system-ui,sans-serif}
 /* Readex Pro has no Cyrillic letters, so Kazakh and Russian use Onest for the whole page */
 :root:not([lang=en]){--f:"Onest","Readex Pro",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -85,13 +85,31 @@ input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;
 #siz::backdrop{background:none}#siz .body{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
 .la{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;min-height:64px}.la b{display:block;font-weight:600;font-size:18px}.la small{display:block;font-size:14px;color:var(--soft)}.la svg{width:24px;color:var(--hot);opacity:0}.la[aria-pressed=true] svg{opacity:1}.la[aria-pressed=true] b{color:var(--hot)}#lan b,#lan small{font-family:"Onest","Readex Pro",system-ui,sans-serif}
 .src{font-size:14px;color:var(--soft);margin:22px 0 0}
+/* the two ways to listen, at the top centre, and the memorization buttons at the lower corners of the picture */
+#tabs{position:absolute;top:4px;left:50%;transform:translateX(-50%);display:flex;z-index:1}#tabs button{border:0;border-radius:0;padding:0 9px;color:#ffffffa8;font-size:15px;white-space:nowrap;position:relative}#tabs [aria-pressed=true]{color:#fff;font-weight:600}#tabs [aria-pressed=true]::after{content:"";position:absolute;left:32%;right:32%;bottom:6px;height:3px;border-radius:2px;background:var(--hot)}
+#tag{position:absolute;top:46px;left:16px;right:16px;margin:0;text-align:center;font-size:14px;color:var(--soft);pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tag b{color:var(--ink);font-weight:600}
+#say{top:52px;left:24px;right:24px}#say::before{background:#1b0811!important}
+#eye,#mb{position:absolute;bottom:2px;border:0;padding:0 12px;display:flex;gap:7px;align-items:center;font-size:14px;font-weight:600;color:#ffffffd0;z-index:1}#eye{left:4px}#mb{right:4px;font-variant-numeric:tabular-nums}#eye svg,#mb svg{width:24px;flex:none}#eye[aria-pressed=true]{color:var(--hot)}#mb i{font-style:normal;background:var(--hot);color:#2c0f1c;border-radius:9px;min-width:18px;padding:0 5px;line-height:18px;font-size:13px}
+.feed{--t:74px}.p{bottom:42px}.no{display:none!important}
+.w.h{color:transparent;background:linear-gradient(#ffffff5c,#ffffff5c) 50% 72%/calc(100% - .12em) 2px no-repeat}.w.x{color:#ffc46b}
+#lb{grid-area:r;display:flex;gap:8px;align-items:center;font-size:14px;line-height:1.2;text-align:start}#lb svg{width:20px;flex:none}#lb.on{background:var(--hot);color:#2c0f1c;border-color:var(--hot);font-weight:600}
+#ctl #hv.on{color:var(--hot)}
+#chk{grid-area:c;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;max-width:560px;width:100%;margin-inline:auto}#chk button{min-height:50px;font-weight:600;padding:4px 6px;line-height:1.15;display:flex;align-items:center;justify-content:center;gap:7px}#chk svg{width:20px;flex:none}#chk .hi{background:var(--ink);color:var(--bar);border-color:var(--ink)}#chk [data-g="0"]{background:#a8323c;border-color:#a8323c}#chk [data-g="1"]{background:#8a5a12;border-color:#8a5a12}#chk [data-g="2"]{background:#1f7350;border-color:#1f7350}
+#hue{position:absolute;inset:0;opacity:0;pointer-events:none}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st div{background:#ffffff12;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.25;color:var(--soft)}.st b{display:block;font-size:26px;line-height:1.15;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{margin:0 0 10px;font-size:14px;color:var(--soft)}.st+.note{margin-top:10px}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.tp button{text-align:start;font-size:15px;line-height:1.2;padding:9px 12px 12px;position:relative;overflow:hidden;min-height:56px}.tp small{display:block;font-size:13px;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}.tp .on{border-color:var(--hot);background:#ff9a8626;font-weight:600}.tp u,.kn u{position:absolute;left:0;bottom:0;height:4px;background:#5fd19c;border-radius:0 2px 2px 0}
+.lv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.lv button{padding:6px 4px;font-size:14px;line-height:1.2}.lv .on{background:var(--hot);color:#2c0f1c;border-color:var(--hot);font-weight:600}
+.kn{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);position:relative;min-height:60px;content-visibility:auto;contain-intrinsic-size:auto 61px}.kn b{display:block;font-weight:600}.kn small{font-size:14px;color:var(--soft)}.kn button{font-size:14px;padding:6px 12px}.kn .on{background:#1f7350;border-color:#1f7350}.kn u{bottom:-1px;height:3px}.kn .mid{background:#ffc46b}
+@media(max-width:359px){#fs{display:none!important}#tabs button{font-size:13px;padding:0 5px}}
 @media(min-width:760px){
- #veil{display:none}:root{--t:26px}.s{padding-inline:80px}#say{left:110px;right:110px}#tools{right:16px;top:10px;flex-direction:column}#lg{left:10px;top:10px;flex-direction:column;gap:3px;min-width:60px;min-height:52px;justify-content:center}
+ #tabs{top:10px}#tag{top:54px}#say{top:80px}.feed{--t:80px}#lb{justify-self:end}#eye{left:14px;bottom:8px}#mb{right:14px;bottom:8px}#chk{grid-area:c}
+ #veil{display:none}:root{--t:58px;--b:48px}.p{bottom:2px}.s{padding-inline:80px}#tools{right:16px;top:10px;flex-direction:column}#lg{left:10px;top:10px;flex-direction:column;gap:3px;min-width:60px;min-height:52px;justify-content:center}
  #bar{grid-template:"t t t" "n c r" 72px/minmax(0,1fr) 340px minmax(0,1fr);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#rp{justify-self:end}
  dialog{margin:auto;border-radius:20px}#rep,#lan{--from:translateY(100vh)}#lan{max-width:420px}#siz{margin-bottom:10px}#list{--from:translateX(100%);margin:0 0 0 auto;height:100%;max-height:100%;border-radius:0;max-width:440px}
 }
 @media(max-width:759px) and (max-height:620px){#bar{grid-template:"t t" "n r" 48px "c c" 56px/minmax(0,1fr) auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#track{height:34px}#all{top:6px}#segs{top:17px;height:7px}}
-@media(max-height:460px) and (min-width:560px){#bar{grid-template:"t t t" "n c r" 52px/minmax(0,1fr) 270px minmax(0,1fr);padding-bottom:4px}#track{height:30px}#all{top:5px}#segs{top:15px;height:7px}#ctl #pp{width:48px;height:48px}:root{--t:8px;--b:22px}.s{padding-inline:84px}.s::after{display:none}.s::before{content:"";flex:0 1 14px}}
+@media(max-height:460px) and (min-width:560px){#bar{grid-template:"t t t" "n c r" 52px/minmax(0,1fr) 270px minmax(0,1fr);padding-bottom:4px}#track{height:30px}#all{top:5px}#segs{top:15px;height:7px}#ctl #pp{width:48px;height:48px}:root{--t:46px;--b:44px}.p{bottom:2px}.feed{--t:66px}#tag{top:42px}#tabs{top:0}#chk button{min-height:44px}.s{padding-inline:84px}.s::after{display:none}.s::before{content:"";flex:0 1 14px}}
 @media(prefers-reduced-motion:reduce){dialog[open],dialog.bye[open],dialog::backdrop,dialog.bye::backdrop{animation-duration:1ms}#pp.wait::after{animation-duration:4s}}
 </style></head><body>
 <main id="stage" data-l="verse">
@@ -100,7 +118,10 @@ input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;
 <g id="pm"><path d="M46 200C49 140 45 100 51 58L57 58C53 100 57 140 56 200Z"/><path d="M54 58C40 40 18 42 4 62 20 52 38 52 54 58ZM54 58C38 54 20 66 16 90 28 70 42 62 54 58ZM54 58C46 34 28 22 10 26 30 30 44 42 54 58ZM54 58C52 36 56 18 72 8 63 24 58 40 54 58ZM54 58C66 34 84 26 102 32 82 36 66 44 54 58ZM54 58C72 42 94 46 106 66 90 54 72 54 54 58ZM54 58C72 56 88 70 90 94 80 74 68 62 54 58Z"/></g>
 <g id="md"><path class="far" d="M0 240V168C100 152 170 122 260 114S420 128 520 118 640 92 740 100 880 122 960 128 1100 164 1200 168V240Z"/><path class="lit" d="M740 100C800 104 880 122 960 128 1040 136 1100 164 1200 168 1130 184 1060 200 1000 215H930C860 180 800 122 740 100ZM260 114C330 112 420 128 520 118L566 215H410C360 170 304 130 260 114Z"/><path class="mid" d="M0 240V198C40 190 70 200 110 196S170 180 210 188 270 204 320 198 400 186 450 194 560 208 640 202 760 188 820 196 900 184 950 188 1040 202 1090 194 1170 194 1200 198V240Z"/><g class="palm"><use href="#pm" transform="translate(262 66) scale(.86)"/><use href="#pm" transform="translate(338 104) scale(.62)"/><use href="#pm" transform="translate(204 112) scale(.58)"/><use href="#pm" transform="translate(846 82) scale(.76)"/><use href="#pm" transform="translate(924 58) scale(.9)"/><use href="#pm" transform="translate(790 122) scale(.52)"/><use href="#pm" transform="translate(60 88) scale(.72)"/><use href="#pm" transform="translate(1064 96) scale(.68)"/></g><path class="near" d="M0 240V219C150 210 300 226 480 220S820 212 960 218 1130 224 1200 219V240Z"/></g></defs></svg>
 <div id="skies" aria-hidden="true"></div>
-<div id="land"></div><div id="slides"></div><div id="veil"></div><p id="say" role="status"></p>
+<div id="land"></div><div id="slides"></div><div id="veil"></div><div id="hue"></div>
+<div id="tabs" role="group"><button id="m0" data-w="inOrder"></button><button id="m1" data-w="forYou"></button></div><p id="tag" class="no"></p><p id="say" role="status"></p>
+<button id="eye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.300 2L2 3.300l3.700 3.700C3.500 8.500 1.900 10.500 1 12c1.900 3.300 5.900 7 11 7 1.700 0 3.300-.4 4.700-1.100L20.700 22l1.300-1.300zM12 17c-3.700 0-6.800-2.400-8.700-5 .9-1.300 2.200-2.600 3.800-3.500l1.700 1.700a4 4 0 005 5l1.400 1.400c-1 .3-2.100.4-3.200.4zm0-12c-1.200 0-2.300.2-3.300.5l1.700 1.700c.5-.1 1-.2 1.600-.2 3.700 0 6.800 2.400 8.700 5-.6.9-1.400 1.700-2.300 2.500l1.400 1.400c1.400-1.200 2.500-2.600 3.200-3.900-1.900-3.300-5.900-7-11-7z"/></svg><span data-w="test"></span></button>
+<button id="mb" data-l="heart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.700 7 4 3 4v14c4 0 7 .7 9 2.500 2-1.800 5-2.500 9-2.500V4c-4 0-7 .7-9 2.500zM5 6.100c2.500.2 4.500.9 6 2.200v9.200c-1.700-.9-3.700-1.400-6-1.500zm14 9.900c-2.300.1-4.300.6-6 1.500V8.300c1.500-1.300 3.500-2 6-2.200z"/></svg><span id="mn"></span><i id="mc" class="no"></i></button>
 <button id="lg" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.600 15.600 0 00-1.400-3.600A8 8 0 0118.900 8zM12 4c.8 1.200 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4zM4.300 14a8 8 0 010-4h3.300a16.500 16.500 0 000 4zm.8 2H8c.3 1.300.8 2.500 1.400 3.600A8 8 0 015.100 16zM8 8H5.100a8 8 0 014.300-3.600A15.700 15.700 0 008 8zm4 12c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4zm2.300-6H9.700a14.700 14.700 0 010-4h4.600a14.700 14.700 0 010 4zm.3 5.600c.6-1.100 1.100-2.300 1.400-3.600h2.900a8 8 0 01-4.300 3.600zM16.400 14a16.500 16.500 0 000-4h3.300a8 8 0 010 4z"/></svg><span id="lc"></span></button>
 <div id="tools"><button id="aa" data-l="size"><span><small>A</small>A</span></button><button id="fs" data-l="full" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM4 15h2v3h3v2H4zM18 15h2v5h-5v-2h3z"/></svg></button></div>
 <div id="ud"><button id="pv" tabindex="-1" data-w="pv"></button><button id="nv" tabindex="-1" data-w="nv"></button></div>
@@ -108,15 +129,19 @@ input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;
 <footer id="bar">
 <div id="track" aria-hidden="true"><div id="all"></div><div id="segs"></div></div>
 <button id="now" data-l="choose"><b id="nm" data-w="load"></b><span id="vn"></span></button>
-<div id="ctl"><button id="sp" data-l="speed">1×</button><button id="ps" data-l="ps"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="pp"></button><button id="ns" data-l="ns"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button><button id="ls" data-l="all"><svg viewBox="0 0 24 24"><path d="M3 5h18v2.4H3zM3 10.8h18v2.4H3zM3 16.6h11V19H3z"/></svg></button></div>
+<div id="ctl"><button id="sp" data-l="speed">1×</button><button id="ps" data-l="ps"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="pp"></button><button id="ns" data-l="ns"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button><button id="hv" class="no" data-l="more1"><svg viewBox="0 0 24 24"><path d="M12 21C5 15.500 2 12.300 2 8.400 2 5.400 4.300 3 7.200 3c1.900 0 3.700 1 4.800 2.700C13.100 4 14.900 3 16.800 3 19.700 3 22 5.400 22 8.400c0 3.900-3 7.100-10 12.600z"/></svg></button><button id="ls" data-l="all"><svg viewBox="0 0 24 24"><path d="M3 5h18v2.4H3zM3 10.8h18v2.4H3zM3 16.6h11V19H3z"/></svg></button></div>
+<div id="chk" class="no"></div>
+<button id="lb" class="no"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 4.700 7 4 3 4v14c4 0 7 .7 9 2.500 2-1.800 5-2.500 9-2.500V4c-4 0-7 .7-9 2.500z"/></svg><span></span></button>
 <button id="rp"><svg viewBox="0 0 24 24"><path d="M7 7h9v3l5-4.2L16 1.6v3H4.6V12H7zM17 17H8v-3l-5 4.2 5 4.2v-3h11.4V12H17z"/></svg><span id="rl"></span></button>
 </footer>
 <dialog id="list" data-l="surahs"><div class="head"><h2 data-w="surahs"></h2><button data-x data-w="close"></button></div><input id="find" type="search" data-l="find"><div class="body"><div id="rows"></div>
 <p class="src" id="cr"></p></div></dialog>
 <dialog id="rep" data-l="repeat"><div class="head"><h2 data-w="repeat"></h2><button data-x data-w="done"></button></div><div class="body"><h3 data-w="each"></h3><div class="ch" id="ea"></div><h3 id="rh"></h3><div class="ft"><label for="ra"><span data-w="from"></span><select id="ra"></select></label><label for="rb"><span data-w="to"></span><select id="rb"></select></label></div><div class="ft"><button id="r1" data-w="sec1"></button><button id="r2" data-w="sur1"></button></div><div class="ch" id="rn"></div><p class="src" id="rx"></p></div></dialog>
+<dialog id="mem" data-l="heart"><div class="head"><h2 data-w="heart"></h2><button data-x data-w="done"></button></div><div class="body"><div id="m2"></div><p class="src" data-w="memSrc"></p></div></dialog>
 <dialog id="siz" data-l="size"><div class="head"><h2><span data-w="size"></span><small data-w="shrink"></small></h2><div><button id="s0" data-w="reset"></button><button data-x data-w="done"></button></div></div><div class="body"><label class="sl"><span data-w="arabic"></span><input type="range" id="sa" data-k="a"><output></output></label><label class="sl"><span data-w="mine"></span><input type="range" id="se" data-k="e"><output></output></label></div></dialog>
 <dialog id="lan" data-l="lang"><div class="head"><h2 data-w="lang"></h2><button data-x data-w="close"></button></div><div class="body" id="ln"></div></dialog>
 <audio id="au" preload="auto" playsinline></audio>
+<script src="feed.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('playlist.'+k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem('playlist.'+k,JSON.stringify(v))}catch{}};
@@ -132,6 +157,10 @@ const item=(q=Q[pos])=>R[q.r].t,label=t=>named(t)+(t.part?' '+t.a+'–'+t.b:''),
 // Each language: the words of the page, and in who the translation of the verses. n, a, b, i are numbers.
 const LANGS={
 en:{code:'EN',own:'English',who:'Saheeh International',city:{Mecca:'Mecca',Medina:'Medina'},
+ inOrder:'In order',forYou:'For you',test:'Test me',testOff:'Stop',heart:'By heart',more1:'More like this',learnIt:'Learn by heart',learning:'Learning',word:'Next word',showAll:'Show verse',forgot:'Forgot',hard:'Hard',knew:'Knew it',topics:['Allah','Love and trust','The hereafter','Paradise and Hell','Angels and the unseen','Stories','The Prophet','The Quran','Prayer and worship','Character','Good and bad deeds','Nature and knowledge','Family and society','Money and charity','Law and justice','Struggle and battles'],
+ why:{check:'Do you still know it?',learn:'Learning',more:'The story goes on',new:'Something new',topic:''},builds:x=>'builds on '+x,still:'known by heart',tested:(a,n)=>'You knew '+a+' of '+n+'.',passed:'You know this passage by heart.',added:'Added. Listen, then recall it.',later2:'It will come back until you know it.',
+ stKnow:'known by heart',stDue:'to check now',stLearn:'passages in progress',how:'A verse you know fades with time, so it comes back hidden to be checked: after 1 day, 6 days, then longer and longer. If you forgot it, you learn it again.',likes:'Topics I like',likes2:'Pick any, or none: it also learns from what you finish and skip. The green line is what you know by heart.',lvl:'Where to start',lvls:['Beginner','Easy','Middle','Advanced'],lvl2:'It moves up by itself as you listen and learn.',mine2:'Surahs I know',mine3:'Mark what you already know. It will be checked over the next two weeks.',iKnow:'I know it',known:'Known',nOf:(a,n)=>a+' of '+n,
+ memSrc:'Passages: al-Tafsir al-Munir by Wahba al-Zuhayli. Topics: two printed topic indexes of the Quran (data by the University of Leeds and Quranic Universal Library). Which passages belong together: QurSim, University of Leeds, from the commentary of Ibn Kathir. Review times: the SM-2 method. The levels and the way topics are grouped are this site\'s own.',
  verse:'Verse',load:'Loading',size:'Text size',full:'Full screen',pv:'Previous verse',nv:'Next verse',choose:'Choose a surah or verse',speed:'Playback speed',ps:'Previous surah',ns:'Next surah',play:'Play',pause:'Pause',all:'All surahs',repeat:'Repeat',surahs:'Surahs',close:'Close',done:'Done',lang:'Language',
  find:'Find a surah or verse',hint:'Name, number, or a verse such as 2:255',each:'Play each verse',from:'From verse',to:'To verse',sec1:'This section',sur1:'Whole surah',shrink:'Long verses shrink to fit.',reset:'Reset',arabic:'Arabic',mine:'English',
  noText:'The text did not load. Check the connection.',noAudio:'The audio did not load. Check the connection and press play.',tap:'Press play to start.',cant:'This device could not play the audio.',end:'This was the last verse.',broken:['The page did not load fully','Close it and open it again.'],none:'No surah matches. Try another spelling or its number.',
@@ -139,6 +168,10 @@ en:{code:'EN',own:'English',who:'Saheeh International',city:{Mecca:'Mecca',Medin
  of:(i,n)=>n?i+' of '+n:'always',one:'Verse',once:'Once',off:'Off',ever:'Until I stop it',range:x=>'Repeat a range in '+x,pick:'Pick the verses, then how many times to play them.',will:(a,b,n)=>(a==b?'Verse '+a:'Verses '+a+' to '+b)+' will play '+(n?n+' times, then the playlist goes on.':'until you move out of the range.'),song:(x,v)=>x+(v?', verse '+v:''),
  src:`Order: the traditional order published by <a href="https://tanzil.net/docs/revelation_order">Tanzil</a>, with Al-Alaq, Al-Muddaththir and Al-Muzzammil each read in two parts because narrations say that their parts came at different times. Sections are the traditional rukus. Long verses are shown as several slides, matched to the reciter's pauses by a program. Arabic: King Fahd Complex text and font, Hafs reading. English: Saheeh International. Recitation: <a href="https://www.alafasy.co">Mishary Rashid Alafasy</a>, streamed from <a href="https://alquran.cloud">alquran.cloud</a>. For personal, non-commercial use.`},
 kk:{code:'ҚАЗ',own:'Қазақша',who:'«Халифа Алтай» қорының аудармасы',city:{Mecca:'Мекке',Medina:'Мәдина'},
+ inOrder:'Ретімен',forYou:'Сізге',test:'Тексеру',testOff:'Тоқтату',heart:'Жатқа',more1:'Осындайды көбірек',learnIt:'Жаттау',learning:'Жаттап жүрмін',word:'Келесі сөз',showAll:'Аятты көрсету',forgot:'Ұмыттым',hard:'Қиын болды',knew:'Білемін',topics:['Аллаһ','Махаббат пен тәуекел','Ақырет','Жәннат пен тозақ','Періштелер мен ғайып','Қиссалар','Пайғамбар','Құран','Намаз бен құлшылық','Мінез','Жақсы және жаман амалдар','Табиғат пен білім','Отбасы мен қоғам','Мал-мүлік пен садақа','Заң мен әділет','Күрес пен шайқастар'],
+ why:{check:'Әлі есіңізде ме?',learn:'Жаттаймыз',more:'Қиссаның жалғасы',new:'Жаңа тақырып',topic:''},builds:x=>x+' негізінде',still:'жатқа білесіз',tested:(a,n)=>n+' аяттың '+a+' есіңізде.',passed:'Бұл үзіндіні жатқа білесіз.',added:'Қосылды. Тыңдап, еске түсіріңіз.',later2:'Жаттап алғанша қайта келіп тұрады.',
+ stKnow:'жатқа білемін',stDue:'тексеретін уақыт',stLearn:'жатталып жүр',how:'Жатталған аят уақыт өте ұмытылады, сондықтан ол тексеру үшін жасырын күйде қайта келеді: 1 күннен, 6 күннен кейін, сосын сирей береді. Ұмытсаңыз, қайта жаттайсыз.',likes:'Қызықты тақырыптар',likes2:'Кез келгенін таңдаңыз немесе таңдамаңыз: таңдау сіз тыңдаған мен өткізіп жібергеннен де үйренеді. Жасыл сызық – жатқа білетініңіз.',lvl:'Неден бастау',lvls:['Бастауыш','Жеңіл','Орта','Күрделі'],lvl2:'Тыңдап, жаттаған сайын деңгей өзі өседі.',mine2:'Мен білетін сүрелер',mine3:'Жатқа білетініңізді белгілеңіз. Олар алдағы екі аптада тексеріледі.',iKnow:'Білемін',known:'Жатталған',nOf:(a,n)=>a+' / '+n,
+ memSrc:'Үзінділер: Уәһба әз-Зухайлидің «әт-Тәфсир әл-Мунир» еңбегі. Тақырыптар: Құранның екі баспа тақырыптық көрсеткіші (Лидс университеті мен Quranic Universal Library деректері). Үзінділер байланысы: QurSim, Лидс университеті, Ибн Кәсир тәпсірі бойынша. Қайталау мерзімі: SM-2 әдісі. Деңгейлер мен тақырыптарды топтау – осы сайттың шешімі.',
  verse:'Аят',load:'Жүктелуде',size:'Мәтін өлшемі',full:'Толық экран',pv:'Алдыңғы аят',nv:'Келесі аят',choose:'Сүрені не аятты таңдау',speed:'Оқу жылдамдығы',ps:'Алдыңғы сүре',ns:'Келесі сүре',play:'Ойнату',pause:'Кідірту',all:'Барлық сүрелер',repeat:'Қайталау',surahs:'Сүрелер',close:'Жабу',done:'Дайын',lang:'Тіл',
  find:'Сүрені не аятты іздеу',hint:'Атауы, нөмірі не 2:255',each:'Әр аятты қайталау',from:'Қай аяттан',to:'Қай аятқа дейін',sec1:'Осы бөлім',sur1:'Бүкіл сүре',shrink:'Ұзын аяттар сыйғанша кішірейеді.',reset:'Бастапқы',arabic:'Арабша',mine:'Қазақша',
  noText:'Мәтін жүктелмеді. Байланысты тексеріңіз.',noAudio:'Дыбыс жүктелмеді. Байланысты тексеріп, «Ойнату» түймесін басыңыз.',tap:'Бастау үшін «Ойнату» түймесін басыңыз.',cant:'Бұл құрылғы дыбысты ойната алмады.',end:'Бұл соңғы аят еді.',broken:['Бет толық жүктелмеді','Жауып, қайта ашыңыз.'],none:'Сүре табылмады. Басқаша жазып не нөмірін теріп көріңіз.',
@@ -146,6 +179,10 @@ kk:{code:'ҚАЗ',own:'Қазақша',who:'«Халифа Алтай» қоры
  of:(i,n)=>n?i+'/'+n:'тоқтаусыз',one:'Аят',once:'1 рет',off:'Жоқ',ever:'Тоқтатқанша',range:x=>x+' сүресіндегі аралықты қайталау',pick:'Аяттарды, содан кейін неше рет оқылатынын таңдаңыз.',will:(a,b,n)=>LANGS.kk.span(a,b)+(n?' '+n+' рет оқылады, содан кейін тізім жалғасады.':' осы аралықтан шыққанша қайталана береді.'),song:(x,v)=>x+(v?', '+v+'-аят':''),
  src:`Реті: <a href="https://tanzil.net/docs/revelation_order">Tanzil</a> жариялаған дәстүрлі рет; Алақ, Мүддәссир және Мүззәммил сүрелері екі бөлікпен оқылады, өйткені риуаяттар бойынша олардың бөліктері әр уақытта түскен. Бөлімдер – дәстүрлі рукуғтар. Ұзын аяттар бірнеше слайдпен көрсетіледі, оларды қаридың кідірістеріне бағдарлама сәйкестендірген. Араб мәтіні мен қарпі: Король Фаһд кешені, Хафс қирағаты. Аударма: «Халифа Алтай» қорының басылымы. Жақшадағы сөздер – аудармашылардың қосымшалары. Электрондық көшірмедегі сканерлеу қателері (әріптер, бос орындар, жақшалар) түзетілді. Көшірмеде 2:228 және 2:281 аяттарының сөздері түсіп қалған, сондықтан бұл екеуі Халифа Алтайдың 1991 жылғы аудармасынан алынды. Оқыған: <a href="https://www.alafasy.co">Мишари Рашид әл-Афаси</a>, дыбысы <a href="https://alquran.cloud">alquran.cloud</a> сайтынан беріледі. Жеке, коммерциялық емес пайдалану үшін.`},
 ru:{code:'РУС',own:'Русский',who:'Перевод Эльмира Кулиева',city:{Mecca:'Мекка',Medina:'Медина'},
+ inOrder:'По порядку',forYou:'Для вас',test:'Проверить',testOff:'Стоп',heart:'Наизусть',more1:'Больше такого',learnIt:'Учить наизусть',learning:'Учу',word:'Слово',showAll:'Показать аят',forgot:'Не помню',hard:'С трудом',knew:'Помню',topics:['Аллах','Любовь и упование','Последняя жизнь','Рай и Ад','Ангелы и сокровенное','Истории','Пророк','Коран','Молитва и поклонение','Нрав','Добрые и дурные дела','Природа и знание','Семья и общество','Имущество и милостыня','Закон и справедливость','Борьба и сражения'],
+ why:{check:'Ещё помните?',learn:'Учим',more:'Продолжение истории',new:'Что-то новое',topic:''},builds:x=>'опирается на '+x,still:'знаете наизусть',tested:(a,n)=>'Вы вспомнили '+a+' из '+n+'.',passed:'Вы знаете этот отрывок наизусть.',added:'Добавлено. Послушайте и вспомните.',later2:'Отрывок будет возвращаться, пока вы его не выучите.',
+ stKnow:'знаю наизусть',stDue:'пора проверить',stLearn:'отрывков учу',how:'Выученный аят со временем забывается, поэтому он возвращается скрытым для проверки: через 1 день, 6 дней, а потом всё реже. Если вы его забыли, он учится заново.',likes:'Интересные темы',likes2:'Выберите любые или ни одной: подбор учится и на том, что вы дослушали или пропустили. Зелёная линия – то, что вы знаете наизусть.',lvl:'С чего начать',lvls:['Начало','Легко','Средне','Сложно'],lvl2:'Уровень растёт сам, пока вы слушаете и учите.',mine2:'Суры, которые я знаю',mine3:'Отметьте то, что уже знаете. Проверка пройдёт в ближайшие две недели.',iKnow:'Знаю',known:'Выучена',nOf:(a,n)=>a+' из '+n,
+ memSrc:'Отрывки: «ат-Тафсир аль-Мунир» Вахбы аз-Зухайли. Темы: два печатных тематических указателя Корана (данные Лидского университета и Quranic Universal Library). Связи отрывков: QurSim, Лидский университет, по толкованию Ибн Касира. Сроки повторения: метод SM-2. Уровни и объединение тем – решение этого сайта.',
  verse:'Аят',load:'Загрузка',size:'Размер текста',full:'Во весь экран',pv:'Предыдущий аят',nv:'Следующий аят',choose:'Выбрать суру или аят',speed:'Скорость чтения',ps:'Предыдущая сура',ns:'Следующая сура',play:'Слушать',pause:'Пауза',all:'Все суры',repeat:'Повтор',surahs:'Суры',close:'Закрыть',done:'Готово',lang:'Язык',
  find:'Найти суру или аят',hint:'Название, номер или 2:255',each:'Повторять каждый аят',from:'С аята',to:'По аят',sec1:'Этот раздел',sur1:'Вся сура',shrink:'Длинные аяты станут мельче.',reset:'Сброс',arabic:'Арабский',mine:'Русский',
  noText:'Текст не загрузился. Проверьте соединение.',noAudio:'Аудио не загрузилось. Проверьте соединение и нажмите «Слушать».',tap:'Нажмите «Слушать», чтобы начать.',cant:'Это устройство не смогло воспроизвести аудио.',end:'Это был последний аят.',broken:['Страница загрузилась не полностью','Закройте её и откройте снова.'],none:'Такой суры не нашлось. Попробуйте другое написание или номер.',
@@ -169,7 +206,7 @@ const named=t=>lang=='en'?t.name:t[lang][0],means=t=>lang=='en'?t.en:t[lang][1];
 // Changes the language. The new text is fetched first; then the words on the slide fade out and come back in the new language. The recitation does not stop.
 let asked=0;async function speak(l){const my=++asked;if(l==lang)return;const t=Q.length&&item();
  try{if(t)await Promise.all([need(t.s,l),l=='en'?0:Promise.race([document.fonts.load('300 20px Onest','Қәж'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})])}catch{if(my==asked)say(I.noText);return}
- if(my!=asked)return;lang=l;I=LANGS[l];set('lang',l);words();if(!t)return;
+ if(my!=asked)return;lang=l;I=LANGS[l];set('lang',l);words();if(P)deck();if(!t)return;
  for(const el of slots.values())if(el!=cur)paint(el,...(el.next||[el.i,el.k]));reword(cur,pos,part);info();meta();const k=T.indexOf(item());for(const n of[T[k+1],T[k-1]])n&&need(n.s).catch(()=>{})}
 
 // ---- the slide ----
@@ -180,27 +217,31 @@ const lim=k=>{const w=innerWidth,m=Math.round,l=k=='a'?{min:18,max:m(near(w*.17,
 // The sizes that fit are remembered, so a verse seen again costs nothing.
 let fits=new Map(),fitsFor='';
 const size=el=>{if(!el?.firstChild)return;const[a,e]=el.firstChild.children,key=[innerWidth,el.clientHeight,lim('a').v,lim('e').v,document.fonts.status,lang].join();if(key!=fitsFor){fits.clear();fitsFor=key}
- const id=el.i+'/'+el.k,f=fits.get(id);if(f){a.style.fontSize=f[0];e.style.fontSize=f[1];return}measure(el,a,e);if(!el.late)fits.set(id,[a.style.fontSize,e.style.fontSize])};
+ const q0=Q[el.i],id=item(q0).s+':'+q0.v+'/'+el.k,f=fits.get(id);if(f){a.style.fontSize=f[0];e.style.fontSize=f[1];return}measure(el,a,e);if(!el.late)fits.set(id,[a.style.fontSize,e.style.fontSize])};
 const measure=(el,a,e)=>{const c=getComputedStyle(el),room=el.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),z=(b,v)=>b.style.fontSize=v+'px';
  const wide=(b,v)=>{z(b,v);while(v>10&&b.scrollWidth>b.clientWidth+1)z(b,v*=.95);return v},A=wide(a,lim('a').v),E=wide(e,lim('e').v);
  const ok=(f,la,le)=>{z(a,Math.max(Math.min(A,la),A*f));z(e,Math.max(Math.min(E,le),E*f));return el.firstChild.offsetHeight<=room};if(ok(1,0,0))return;
  for(const[la,le]of[[22,15],[0,0]]){let lo=.15,hi=1;if(!ok(lo,la,le))continue;while(hi-lo>.015){const m=(lo+hi)/2;ok(m,la,le)?lo=m:hi=m}ok(lo,la,le);return}};
+// A verse to recall keeps its place on the screen, but each word shows only a line until it is asked for. q.shown: words already shown, q.open: all of them.
+const hid=(q=Q[pos])=>!!q&&q.v>0&&(q.check||eye&&q.r2===eye)&&!q.open,vis=i=>hid(Q[i])?'h'+(Q[i].shown||0):'';
+const count=t=>t.split(/\s+/).filter(Boolean).length;
+const veiled=(t,a,b,q)=>{let n=count(t.slice(0,a));return t.slice(a,b).split(/(\s+)/).map(w=>!w.trim()?w:`<span class="w ${n++<(q.shown||0)?'x':'h'}">${esc(w)}</span>`).join('')};
 const parts=q=>q.v&&row(q)?.[3]||[];
 // The strip. Slot n sits n screens below slot 0 and holds one verse; S is the slot of the current verse.
 // The verses around it are made ready in advance. Every move, near or far, goes to the slot next door.
 const strip=$('slides'),slots=new Map(),calm=matchMedia('(prefers-reduced-motion:reduce)');let S=0;
 const pips=(el,i,k)=>{const n=parts(Q[i]).length,p=el.lastChild;if(p.childElementCount!=(n?n+1:0))p.innerHTML=n?Array.from({length:n+1},(_,j)=>`<button data-p="${j}" aria-label="${I.slide(j+1,n+1)}"><i></i></button>`).join(''):'';[...p.children].forEach((b,j)=>b.classList.toggle('on',j==k))};
 // Writes part k of the verse at position i into a slide. It stays empty while the text is loading.
-function paint(el,i,k){const q=Q[i],t=item(q),d=ready1(t.s)&&row(q),P=parts(q),[a,e]=el.firstChild.children;let ar='',en='';el.next=null;el.out?.cancel();el.out=null;
+function paint(el,i,k){const q=Q[i];el.h=vis(i);const t=item(q),d=ready1(t.s)&&row(q),P=parts(q),[a,e]=el.firstChild.children;let ar='',en='';el.next=null;el.out?.cancel();el.out=null;
  if(d&&!q.v){ar=`<b lang="${lang}">${esc(named(t))}<span>${esc(means(t)||I.count(t.b-t.a+1))}</span></b>${esc(BIS[0])}`;en=esc(sense(q)[0])}
- else if(d){const f=k?P[k-1]:[0,0],g=P[k]||[];ar=esc(d[1].slice(f[0],g[0]))+(k==P.length?'\u00a0\u06dd'+String(q.v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):'');const[m,c]=sense(q);en=esc(m.slice(k?c[k-1]:0,c[k]))}
+ else if(d){const f=k?P[k-1]:[0,0],g=P[k]||[];ar=(el.h?veiled(d[1],f[0],g[0],q):esc(d[1].slice(f[0],g[0])))+(k==P.length?'\u00a0\u06dd'+String(q.v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):'');const[m,c]=sense(q);en=esc(m.slice(k?c[k-1]:0,c[k]))}
  a.innerHTML=ar;e.innerHTML=en;e.lang=lang;el.i=i;el.k=k;el.late=!d;pips(el,i,k);size(el);
  if(!d)need(t.s).then(()=>{if(el.i==i&&el.late){paint(el,i,el.k);fade(el,0,1,250)}},()=>{if(pos==i)say(I.noText)})}
 const fade=(el,a,b,ms)=>el.firstChild.animate([{opacity:a},{opacity:b}],{duration:calm.matches?1:ms,easing:b?'ease-out':'ease-in',fill:b?'none':'forwards'});
 // Changes the words of a slide in view: the old ones fade out completely before the new ones fade in.
 function reword(el,i,k){pips(el,i==el.i?i:el.i,i==el.i?k:el.k);if(el.next){el.next=[i,k];return}el.next=[i,k];
  (el.out=fade(el,getComputedStyle(el.firstChild).opacity,0,120)).onfinish=()=>{paint(el,...el.next);fade(el,0,1,220)}}
-function put(n,i,k=0){let el=slots.get(n);if(el&&!el.next&&el.i==i&&el.k==k)return el;
+function put(n,i,k=0){let el=slots.get(n);if(el&&!el.next&&el.i==i&&el.k==k&&el.h==vis(i))return el;
  if(!el){el=document.createElement('div');el.className='s';el.innerHTML='<div class="g"><div class="a" lang="ar"></div><div class="e"></div></div><nav class="p"></nav>';el.style.top=n*100+'%';el.setAttribute('aria-hidden','true');strip.append(el);slots.set(n,el)}
  else if(seen(n)&&!drag&&!document.hidden){if(!el.next||el.next[0]!=i||el.next[1]!=k)reword(el,i,k);return el}
  paint(el,i,k);return el}
@@ -222,30 +263,31 @@ function glide(w,v=pace()){const x=where()-S;if(calm.matches||document.hidden||M
 let idle;
 function rest(){clearTimeout(idle);if(g?.way=='y')return;if(Math.abs(S)>60&&!run){for(const[n,el]of[...slots])slots.delete(n),el.n=n-S;for(const el of strip.children){slots.set(el.n,el);el.style.top=el.n*100+'%'}y-=S;S=0;lay(y)}
  for(const[n,el]of slots)if(!seen(n)&&(Math.abs(n-S)>2||!Q[pos+n-S])){el.remove();slots.delete(n)}ready()}
-function ready(){clearTimeout(idle);idle=setTimeout(()=>{for(const d of[1,-1,2,-2]){const n=S+d,i=pos+d,el=slots.get(n);if(!Q[i]||seen(n)||el&&el.i==i&&el.k==0&&!el.next)continue;put(n,i);ready();return}},16)}
+function ready(){clearTimeout(idle);idle=setTimeout(()=>{for(const d of[1,-1,2,-2]){const n=S+d,i=pos+d,el=slots.get(n);if(!Q[i]||seen(n)||el&&el.i==i&&el.k==0&&el.h==vis(i)&&!el.next)continue;put(n,i);ready();return}},16)}
 // Shows the current verse: dir 1 or -1 moves the strip there, 0 changes the slide in place.
 let cur; // the slide of the current verse
-function show(dir,w,v){if(dir)S+=dir;const el=put(S,pos,part);if(cur!=el){cur?.classList.remove('cur');cur?.setAttribute('aria-hidden','true');cur=el;el.classList.add('cur');el.removeAttribute('aria-hidden')}
+function show(dir,w,v){if(feed)ensure();if(dir)S+=dir;const el=put(S,pos,part);if(cur!=el){cur?.classList.remove('cur');cur?.setAttribute('aria-hidden','true');cur=el;el.classList.add('cur');el.removeAttribute('aria-hidden')}
  if(dir)glide(w||12,v);info();ready()}
 const SKY=[[0,'#05151a','#0d3a43'],[.4,'#072028','#14505a'],[.74,'#0c3440','#2c6670'],[.88,'#15424f','#5f4a5e'],[1,'#1c5260','#84505d']],mix=(a,b,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
 // Two lines above the buttons: #segs is the current section with one piece per verse, #all is the whole surah with one piece per section.
-let drawn=null,cut=-1,skyT;
+let drawn=null,cut=null,cutN=0,skyT;
+const box=(q=Q[pos])=>q.box||R[q.r]; // what the lower line shows: a section, or a passage in "For you"
 // A new sky fades in on top of the old one, which is then removed.
 function sky(up,low,hills){const el=document.createElement('div');el.className='sky';el.style.cssText=`--up:${up};--low:${low}`;el.innerHTML=`<svg class="hills" viewBox="0 0 3600 240" preserveAspectRatio="xMidYMax slice">${[0,1200,2400].map(x=>`<use href="#${hills}" x="${x}"/>`).join('')}</svg>`;
  const box=$('skies'),first=!box.childElementCount;box.append(el);if(first)return;el.animate([{opacity:0},{opacity:1}],{duration:calm.matches?1:1400,easing:'ease-in-out'}).onfinish=()=>{while(el.previousSibling)el.previousSibling.remove()}}
-function scene(){const t=item(),x=R[Q[pos].r];if(cut!=Q[pos].r){cut=Q[pos].r;$('segs').innerHTML=Q.slice(x.q0,x.q1+1).map(q=>`<i style="flex-grow:${q.t1-q.t0}"><u></u></i>`).join('')}
+function scene(){const t=item(),x=box();if(cut!=x||cutN!=x.q1){cut=x;cutN=x.q1;$('segs').innerHTML=Q.slice(x.q0,x.q1+1).map(q=>`<i style="flex-grow:${q.t1-q.t0}"><u></u></i>`).join('')}
  if(drawn==t)return;drawn=t;const f=T.indexOf(t)/(T.length-1),i=Math.max(1,SKY.findIndex(s=>s[0]>=f)),a=SKY[i-1],b=SKY[i],g=(f-a[0])/(b[0]-a[0]);
  clearTimeout(skyT);$('veil').style.backgroundColor=mix(a[1],b[1],g);const to=()=>sky(mix(a[1],b[1],g),mix(a[2],b[2],g),t.city=='Mecca'?'mk':'md');if($('skies').firstChild)skyT=setTimeout(to,300);else to();
  $('all').hidden=t.rs.length<2;$('all').innerHTML=t.rs.map(r=>`<i style="flex-grow:${A[R[r].id][0]}"><u></u></i>`).join('');const k=T.indexOf(t);need(t.s).then(()=>{for(const n of[T[k+1],T[k-1]])n&&need(n.s).catch(()=>{})}).catch(()=>{})}
 const put1=(el,k,v)=>{if(el['$'+k]!==v){el['$'+k]=v;el[k]=v}},bar=(e,f)=>{f=+f.toFixed(4);if(e&&e.f!==f){e.f=f;e.firstChild.style.transform=`scaleX(${f})`}};
 function info(){const q=Q[pos],t=item();scene();put1($('nm'),'textContent',named(t));
- put1($('vn'),'textContent',(t.part?I.atPart(q.v,t.part,t.a,t.b):I.at(q.v,t.b))+(t.rs.length>1&&!t.part?' · '+I.atSec(q.r-t.rs[0]+1,t.rs.length):''));
+ put1($('vn'),'textContent',(t.part?I.atPart(q.v,t.part,t.a,t.b):I.at(q.v,t.b))+(feed?'':t.rs.length>1&&!t.part?' · '+I.atSec(q.r-t.rs[0]+1,t.rs.length):''));
  put1($('pp'),'innerHTML',on?PAUSE:PLAY);$('pp').setAttribute('aria-label',on?I.pause:I.play);put1($('sp'),'textContent',speed+'×');
  const L=[],v=x=>Q[x].v;if(each!=1)L.push(I.one+': '+I.of(Math.min(said+1,each),each));if(rg)L.push((rg.a==rg.b?v(rg.a):v(rg.a)+'–'+v(rg.b))+': '+I.of(Math.min(round+1,rg.n),rg.n));
  put1($('rl'),'innerHTML',L.length?L.map(x=>`<span>${x}</span>`).join(''):I.repeat);$('rp').classList.toggle('on',L.length>0);$('rp').setAttribute('aria-label',L.length?I.repeat+'. '+L.join(', '):I.repeat);
- const x=R[q.r];[...$('segs').children].forEach((e,i)=>{const k=x.q0+i;put1(e,'className',(k==pos?'now ':'')+(rg&&k>=rg.a&&k<=rg.b?'rg':''));if(k!=pos)bar(e,k<pos?1:0)});[...$('all').children].forEach((e,i)=>{if(t.rs[i]!=q.r)bar(e,t.rs[i]<q.r?1:0)});fill()}
+ deck();const x=box(q);[...$('segs').children].forEach((e,i)=>{const k=x.q0+i;put1(e,'className',(k==pos?'now ':'')+(rg&&k>=rg.a&&k<=rg.b?'rg':''));if(k!=pos)bar(e,k<pos?1:0)});[...$('all').children].forEach((e,i)=>{if(t.rs[i]!=q.r)bar(e,t.rs[i]<q.r?1:0)});fill()}
 // How far the current verse, and the current section, have been played.
-function fill(){const q=Q[pos],c=clock(),now=loaded==q.n&&c>=q.t0&&c<=q.t1+.3?Math.min(c,q.t1):q.t0;bar($('segs').children[pos-R[q.r].q0],(now-q.t0)/(q.t1-q.t0));bar($('all').children[q.r-item().rs[0]],now/A[R[q.r].id][0])}
+function fill(){const q=Q[pos],c=clock(),now=loaded==q.n&&c>=q.t0&&c<=q.t1+.3?Math.min(c,q.t1):q.t0;bar($('segs').children[pos-box(q).q0],(now-q.t0)/(q.t1-q.t0));bar($('all').children[q.r-item().rs[0]],now/A[R[q.r].id][0])}
 let hush0;const say=m=>{clearTimeout(hush0);$('say').textContent=m;$('say').classList.add('on');hush0=setTimeout(()=>{$('say').classList.remove('on');hush0=setTimeout(()=>$('say').textContent='',300)},6000)};
 
 // ---- the audio ----
@@ -259,7 +301,7 @@ const mended={3940:'037152',5712:'078040'};
 const web=n=>mended[n]?'https://everyayah.com/data/Alafasy_64kbps/'+mended[n]+'.mp3':'https://cdn.islamic.network/quran/audio/64/ar.alafasy/'+n+'.mp3';
 const load=n=>{if(n&&n!=held&&n!=loaded){held=n;spare.src=web(n);spare.load()}};
 // Plays the current slide from time t in its section (default: from its start).
-async function play(t){clearTimeout(soon);tail=false;const my=++busy,q=Q[pos];on=true;info();
+async function play(t){clearTimeout(soon);tail=false;if(hid())return stop();const my=++busy,q=Q[pos];on=true;info();
  if(loaded!=q.n||au.error){swap=true;au.pause();
   if(held==q.n&&!spare.error){[au,spare]=[spare,au];held=loaded;loaded=q.n}else{loaded=q.n;au.src=web(q.n);au.load()}
   if(au.readyState<1){const a=au,slow=setTimeout(()=>my==busy&&$('pp').classList.add('wait'),250),bad=await new Promise(r=>{a.addEventListener('loadedmetadata',()=>r(false),{once:true});a.addEventListener('error',()=>r(true),{once:true})});
@@ -271,22 +313,23 @@ const lost=()=>{loaded=-1;held=0;stop();say(I.noAudio)};
 // After a swipe or a button: hush now, and start the recitation when the new verse is in place. Quick moves in a row start it only once, at the end.
 let soon;const later=t=>{tail=false;if(document.hidden)return play(t);clearTimeout(soon);busy++;swap=true;au.pause();$('pp').classList.remove('wait');soon=setTimeout(()=>play(t),190)};
 const stop=()=>{on=tail=false;busy++;clearTimeout(soon);swap=false;au.pause();$('pp').classList.remove('wait');info()};
-const toggle=()=>{if(!Q.length)return;if(on)return stop();const q=Q[pos],c=clock(),t=want??(loaded==q.n&&c>=q.t0&&c<q.t1-.1?c:q.t0);want=null;play(t)};
+const toggle=()=>{if(!Q.length)return;if(hid())return reveal();if(on)return stop();const q=Q[pos],c=clock(),t=want??(loaded==q.n&&c>=q.t0&&c<q.t1-.1?c:q.t0);want=null;play(t)};
 // The file needed next: the following verse, or the start of the range.
 const ahead=()=>Q[rg&&pos==rg.b?rg.a:pos+1]?.n;
-const loops=()=>Q[pos].v&&(each==0||said+1<each)||rg&&pos==rg.b&&(rg.n==0||round+1<rg.n);
+const loops=()=>Q[pos].ask||!feed&&Q[pos].v&&(each==0||said+1<each)||rg&&pos==rg.b&&(rg.n==0||round+1<rg.n);
 const LEAD=.22; // the next verse starts to move in this many seconds before the current one ends, in the silence after it
 function done(){ // the current verse has been heard to its end
- if(Q[pos].v&&(each==0||said+1<each)){said++;again(pos);return}
+ if(Q[pos].ask){stop();return}
+ if(!feed&&Q[pos].v&&(each==0||said+1<each)){said++;again(pos);return}
  said=0;
  if(rg&&pos==rg.b){if(rg.n==0||round+1<rg.n){round++;again(rg.a);return}rg=null;round=0;keep()}
  if(pos+1>=Q.length){stop();say(I.end);return}
- const run=on&&!au.paused&&!au.ended;pos++;part=0;save();show(1,11);if(run){tail=true;meta()}else play()}
+ const run=on&&!au.paused&&!au.ended;left(pos,pos+1,true);pos++;part=0;save();show(1,11);if(run){tail=true;meta()}else play()}
 function again(i){const back=i!=pos||part;pos=i;part=0;save();if(back)show(-1,11);else info();if(loaded==Q[pos].n&&!au.ended&&!au.paused){au.currentTime=0;meta()}else play()}
 function tick(){if(!Q.length||drag||swap||tail||au.seeking||loaded!=Q[pos].n)return;const q=Q[pos],t=clock(),end=q.t0+(au.duration>0&&au.duration<1e4?au.duration:q.t1-q.t0);
  if(hold){fill();return} // a finger holds the slide: wait at the end of the verse
  const lead=loops()||!Q[pos+1]?0:Math.min(LEAD*speed,(end-q.t0)/4);if(on&&lead&&!au.paused&&!au.ended&&t>=end-lead){done();return}
- if(on&&t<q.t1+.2){let k=0;parts(q).forEach((p,i)=>{if(t>=q.t0+p[2]-.16)k=i+1});if(k!=part&&t>=q.t0){part=k;show(0)}}
+ if(on&&t<q.t1+.2&&!hid(q)){let k=0;parts(q).forEach((p,i)=>{if(t>=q.t0+p[2]-.16)k=i+1});if(k!=part&&t>=q.t0){part=k;show(0)}}
  fill();clearTimeout(timer);if(on&&!au.paused)timer=setTimeout(tick,Math.max(15,(end-lead-t)*1000/speed))}
 for(const a of[au,spare]){const when=(e,f)=>a.addEventListener(e,()=>{if(a==au&&Q.length)f()});
  when('timeupdate',tick);
@@ -304,20 +347,20 @@ document.addEventListener('visibilitychange',awake);
 function meta(){if('mediaSession'in navigator)try{const q=Q[pos];navigator.mediaSession.metadata=new MediaMetadata({title:I.song(named(item()),q.v),artist:'Mishary Alafasy',album:'Quran playlist'})}catch{}}
 
 // ---- moving ----
-const save=()=>{const q=Q[pos];set('at',[item(q).s,q.v,R[q.r].id])},keep=()=>{set('each',each);set('range',rg&&{a:[item(Q[rg.a]).s,Q[rg.a].v],b:[item(Q[rg.b]).s,Q[rg.b].v],n:rg.n})};
-function go(i,dir,w,v){if(i<0||i>=Q.length)return;dir??=Math.sign(i-pos);const o=on;pos=i;part=0;said=0;want=null;
+const save=()=>{const q=Q[pos];if(feed)return keepFeed();set('at',[item(q).s,q.v,R[q.r].id])},keep=()=>{set('each',each);set('range',rg&&{a:[item(Q[rg.a]).s,Q[rg.a].v],b:[item(Q[rg.b]).s,Q[rg.b].v],n:rg.n})};
+function go(i,dir,w,v){if(i<0||i>=Q.length)return;dir??=Math.sign(i-pos);const o=on;left(pos,i);pos=i;part=0;said=0;want=null;
  if(rg&&(i<rg.a||i>rg.b)){rg=null;round=0;keep()}
  save();show(dir,w||14,v);if(o)later();else busy++}
-const verse=d=>go(pos+d,d),surah=d=>{const t=item(),k=T.indexOf(t);if(d<0&&pos>t.q0+1)return go(t.q0,-1);const n=T[k+d];if(n)go(n.q0,d)};
+const verse=d=>go(pos+d,d),surah=d=>{if(feed){const b=box();return d>0?go(b.q1+1,1):pos>b.q0?go(b.q0,-1):b.q0&&go(box(Q[b.q0-1]).q0,-1)}const t=item(),k=T.indexOf(t);if(d<0&&pos>t.q0+1)return go(t.q0,-1);const n=T[k+d];if(n)go(n.q0,d)};
 $('pv').onclick=()=>verse(-1);$('nv').onclick=()=>verse(1);$('ps').onclick=()=>surah(-1);$('ns').onclick=()=>surah(1);$('pp').onclick=toggle;
 $('sp').onclick=()=>{const o=[1,1.25,1.5,.75];speed=o[(o.indexOf(speed)+1)%4];set('speed',speed);au.playbackRate=speed;info()};
 strip.onclick=e=>{const b=e.target.closest('.cur button');if(!b)return;const q=Q[pos];part=+b.dataset.p;const t=q.t0+(part?parts(q)[part-1][2]:0);show(0);if(on)play(t);else want=t};
 let beat=0;
-addEventListener('keydown',e=>{if(e.target.closest('dialog,input,select')||e.ctrlKey||e.metaKey||e.altKey)return;const f={ArrowUp:()=>verse(-1),ArrowDown:()=>verse(1),ArrowLeft:()=>surah(-1),ArrowRight:()=>surah(1),' ':toggle,k:toggle}[e.key];if(f&&Q.length){e.preventDefault();if(e.repeat&&(e.key==' '||e.timeStamp-beat<140))return;beat=e.timeStamp;f()}});
+addEventListener('keydown',e=>{if(e.target.closest('dialog,input,select')||e.ctrlKey||e.metaKey||e.altKey)return;if((hid()||Q[pos]?.ask)&&/^[1-3]$/.test(e.key)&&Q[pos].ask)return mark(e.key-1);const f={ArrowUp:()=>verse(-1),ArrowDown:()=>verse(1),ArrowLeft:()=>surah(-1),ArrowRight:()=>surah(1),' ':toggle,k:toggle}[e.key];if(f&&Q.length){e.preventDefault();if(e.repeat&&(e.key==' '||e.timeStamp-beat<140))return;beat=e.timeStamp;f()}});
 // On the picture: a tap plays or pauses. A swipe takes hold of the strip, even while it is still moving, and letting go hands its speed to the spring.
 const st=$('stage');
 let g=null; // the touch in progress
-st.addEventListener('pointerdown',e=>{if(!e.isPrimary||!Q.length||e.button||e.target.closest('#tools,#lg'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,tap:!e.target.closest('button')&&Math.abs(where()-S)<.25,log:[]}});
+st.addEventListener('pointerdown',e=>{if(!e.isPrimary||!Q.length||e.button||e.target.closest('#tools,#lg,#tabs,#eye,#mb'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,tap:!e.target.closest('button')&&Math.abs(where()-S)<.25,log:[]}});
 st.addEventListener('pointermove',e=>{if(e.pointerId!=g?.id)return;const h=st.clientHeight;
  if(!g.way){const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);if(Math.max(dx,dy)<8)return;g.way=dy>=dx?'y':'x';if(g.way=='x')return;
   st.setPointerCapture(g.id);hold=true;halt();clearTimeout(idle);g.y0=y;g.from=e.clientY;for(const d of[1,-1])if(Q[pos+d])put(S+d,pos+d)}
@@ -333,10 +376,10 @@ let wt,ws=0,wl=false;st.addEventListener('wheel',e=>{e.preventDefault();clearTim
 if(document.fullscreenEnabled){$('fs').hidden=false;$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
 // Drag the lower line to look through the verses of the section, or the upper one to look through the whole surah.
 const tr=$('track');let was=0,top0=false;
-const find=e=>{const hit=box=>{const c=[...box.children];let i=c.length-1;while(i&&c[i].getBoundingClientRect().left>e.clientX)i--;return i};if(!top0)return R[Q[pos].r].q0+hit($('segs'));
+const find=e=>{const hit=box=>{const c=[...box.children];let i=c.length-1;while(i&&c[i].getBoundingClientRect().left>e.clientX)i--;return i};if(!top0)return box().q0+hit($('segs'));
  const k=hit($('all')),b=$('all').children[k].getBoundingClientRect(),x=R[item().rs[k]],s=A[x.id][0]*Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));let i=x.q0;while(i<x.q1&&Q[i].t1<=s)i++;return i};
 const seek=e=>{const i=find(e);if(i!=pos){pos=i;part=0;show(0)}};let last=null; // at most one step for each frame
-tr.addEventListener('pointerdown',e=>{if(!Q.length)return;tr.setPointerCapture(e.pointerId);was=pos;drag=true;clearTimeout(soon);busy++;swap=false;au.pause();top0=!$('all').hidden&&e.clientY<($('all').getBoundingClientRect().bottom+$('segs').getBoundingClientRect().top)/2+1;tr.classList.toggle('up',top0);seek(e)});
+tr.addEventListener('pointerdown',e=>{if(!Q.length)return;tr.setPointerCapture(e.pointerId);was=pos;drag=true;clearTimeout(soon);busy++;swap=false;au.pause();top0=!feed&&!$('all').hidden&&e.clientY<($('all').getBoundingClientRect().bottom+$('segs').getBoundingClientRect().top)/2+1;tr.classList.toggle('up',top0);seek(e)});
 tr.addEventListener('pointermove',e=>{if(!drag)return;if(!last)requestAnimationFrame(()=>{const l=last;last=null;if(drag&&l)seek(l)});last=e});
 for(const n of['pointerup','pointercancel'])tr.addEventListener(n,()=>{if(!drag)return;if(last)seek(last);last=null;drag=false;tr.classList.remove('up');const i=pos;pos=was;go(i,0)});
 if('mediaSession'in navigator)for(const[k,f]of[['play',()=>on||toggle()],['pause',()=>on&&stop()],['nexttrack',()=>verse(1)],['previoustrack',()=>verse(-1)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
@@ -345,7 +388,8 @@ const sizes=()=>{size(cur);for(const el of slots.values())if(el!=cur)size(el)};l
 // ---- all surahs ----
 const open=new Set(),// names are compared without the letters that a Latin or Russian keyboard lacks
  plain=s=>s.toLowerCase().replace(/[әғқңөұүһіёй]/g,c=>'агкноуухиеи'['әғқңөұүһіёй'.indexOf(c)]).replace(/[^a-zа-я]/g,'');
-function inner(t,v){return(t.notes?`<p>${esc(lang=='en'?t.notes.text:t.notes[lang])} ${t.notes.links.map(([k,u])=>`<a href="${esc(u)}">${esc(k)}</a>`).join(', ')}</p>`:'')+t.rs.map((r,i)=>{const x=R[r];if(v&&(v<x.a||v>x.b))return'';
+function inner(t,v){const here=feed?W[key(Q[pos])]:pos;return list1(t,v,here)}
+function list1(t,v,pos){const Q=ALL;return(t.notes?`<p>${esc(lang=='en'?t.notes.text:t.notes[lang])} ${t.notes.links.map(([k,u])=>`<a href="${esc(u)}">${esc(k)}</a>`).join(', ')}</p>`:'')+t.rs.map((r,i)=>{const x=R[r];if(v&&(v<x.a||v>x.b))return'';
  return`<button class="sec" data-q="${x.q0}">${t.rs.length>1?I.sec(i+1):I.first}<small>${I.span(x.a,x.b)}</small></button><div class="vs">${Array.from({length:x.b-x.a+1},(_,j)=>{const q=x.q1-(x.b-x.a)+j;return`<button data-q="${q}" class="${q==pos||Q[q].v==v?'on':''}">${Q[q].v}</button>`}).join('')}</div>`}).join('')}
 function rows(){const s=$('find').value.trim().toLowerCase(),m=s.match(/^(\d+)(?::(\d+))?$/),v=m&&+m[2],now=item();let city='';
  $('rows').innerHTML=T.map((t,i)=>{if(s&&!(m?t.s==m[1]&&(!v||v>=t.a&&v<=t.b):plain(s)&&[t.name,t.en,...t.ru,...t.kk].some(x=>plain(x).includes(plain(s)))||t.ar.includes(s)))return'';
@@ -354,9 +398,75 @@ function rows(){const s=$('find').value.trim().toLowerCase(),m=s.match(/^(\d+)(?
 function openList(){if(!Q.length)return;open.clear();open.add(T.indexOf(item()));$('find').value='';rows();$('list').showModal();const c=$('rows').querySelector('.cur');c?.scrollIntoView({block:'start'});const v=c?.querySelector('.vs .on');if(v&&v.getBoundingClientRect().bottom>$('list').getBoundingClientRect().bottom-40)v.scrollIntoView({block:'center'})}
 $('now').onclick=$('ls').onclick=openList;$('find').addEventListener('input',rows);
 const shut=d=>{if(!d.open||d.classList.contains('bye'))return;d.classList.add('bye');setTimeout(()=>{d.close();d.classList.remove('bye')},calm.matches?0:190)};
-$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){shut($('list'));go(+b.dataset.q);if(!on)toggle();return}
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){shut($('list'));const i=+b.dataset.q;mode(false);test(false);go(i);if(!on)toggle();return}
  const d=b.closest('.it'),i=+d.dataset.i,o=!open.has(i);o?open.add(i):open.delete(i);b.setAttribute('aria-expanded',o);d.lastElementChild.innerHTML=o?inner(T[i]):''};
 for(const d of document.querySelectorAll('dialog')){let out;d.addEventListener('pointerdown',e=>out=e.target==d);d.addEventListener('click',e=>{if(e.target==d&&out||e.target.closest('[data-x]'))shut(d)});d.addEventListener('cancel',e=>{e.preventDefault();shut(d)})}
+
+// ---- memory and "For you" ----
+// ALL: the slides in order. FQ: the slides of "For you", which grows as it is heard. Q is the one in use. A box in FQ is one passage: verses to hear, then verses to recall (check).
+let ALL=[],FQ=[],feed=false,home=0,homeRg=null,fpos=0,P=null,F=globalThis.FEED,M=Object.assign(F.fresh(),get('memory',{}));
+let eye=null,score=[0,0];// eye: the box (section or passage) that is being tested
+const W={},key=q=>item(q).s+':'+q.v,OF={},keepM=()=>set('memory',M),here=(q=Q[pos])=>P&&P[q.box?q.box.i:OF[key(q)]];
+let wait1;const prep=()=>wait1??=fetch('feed.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{P=d.rows.map(([surah,a,b,level,cont,s,pre],i)=>{const vs=[],sec=[];for(let v=a;v<=b;v++){const k=surah+':'+v,q=ALL[W[k]];vs.push(k);sec.push(q.t1-q.t0);OF[k]=i}
+ return{i,surah,level,cont,vs,sec,score:[...s].map(x=>x/9),pre:pre.map(n=>i-n)}})}).catch(e=>{wait1=null;throw e});
+// Adds one passage to the end of FQ.
+function add(n){const b={...n,q0:FQ.length};for(const k of n.play)FQ.push({...ALL[W[k]],box:b});for(const k of n.ask)FQ.push({...ALL[W[k]],box:b,check:true});b.q1=FQ.length-1;need(P[n.i].surah).catch(()=>{})}
+const pick=()=>{const q=[];for(let i=FQ.length-1;i>=0&&q.length<30;i=FQ[i].box.q0-1)q.unshift(FQ[i].box.i);const n=F.next(P,M,q);M.log=[...M.log.slice(-4),n.kind];add(n)};
+const ensure=()=>{while(!FQ.length||FQ.at(-1).box==FQ[pos]?.box)pick()};
+// Drops what was chosen after the current passage, when something it depends on has changed.
+function trim(){if(!feed||!FQ.length||hold)return;const e=box().q1;for(const[n,el]of[...slots])if(el.i>e){if(seen(n))return;el.remove();slots.delete(n)}FQ.length=e+1}
+const fresh1=()=>{trim();if(feed){ensure();ready()}};
+const keepFeed=()=>{const b=box();set('feed',{n:{kind:b.kind,i:b.i,play:b.play,ask:b.ask,why:b.why,k:b.k},o:pos-b.q0})};
+// Leaving a verse: it is hidden again for next time. Leaving a passage in "For you": what was heard of it teaches the choice.
+function left(i,to,full){const q=Q[i],b=box(q);q.open=q.ask=false;q.shown=0;if(eye&&(to<eye.q0||to>eye.q1))test(false);
+ if(!feed||to<=b.q1||to<i||b.kind!='listen'||b.told)return;b.told=true;const f=(i-b.q0+(full?1:loaded==q.n?Math.min(1,Math.max(0,(clock()-q.t0)/(q.t1-q.t0))):0))/(b.q1-b.q0+1);
+ F.heard(M,P[b.i],f>=.8?'end':f<=.4?'skip':'some',Date.now());keepM()}
+// Switches between the two lists. Each keeps its place.
+async function mode(f){if(f==feed)return;const o=on;if(f)try{await prep()}catch{return say(I.noAudio.split('.')[0]&&I.noText)}if(f==feed)return;
+ if(cur){stop();left(pos,pos);test(false)}if(f){home=pos;homeRg=rg;rg=null;round=0;const s=!FQ.length&&get('feed');Q=FQ;pos=fpos;if(s&&s.n?.kind=='listen'&&P[s.n.i]?.vs[0]==s.n.play[0]){add(s.n);pos=Math.min(s.o,FQ.length-1)}}else{fpos=pos;Q=ALL;pos=home;rg=homeRg}
+ feed=f;set('mode',f);part=0;said=0;want=null;document.body.classList.toggle('feed',f);if(f)ensure();
+ if(g){g=null;hold=false}halt();y=S;lay(y);for(const el of slots.values())el.remove();slots.clear();cur=null;drawn=cut=null;show(0);fade(cur,0,1,250);if(o)play()}
+// ---- recalling ----
+// Hides the section (or passage) on the screen, starting from its first verse.
+function test(f){if(!!eye==!!f)return;if(!f){for(const q of Q)if(q.r2)q.open=q.ask=q.r2=null;const s=score;eye=null;if(s[1])say(I.tested(...s));if(cur)for(const[n,el]of slots)if(el.h&&!seen(n)){el.remove();slots.delete(n)}if(cur)show(0);return}
+ const b=box();if(on)stop();score=[0,0];eye=b;for(let i=b.q0;i<=b.q1;i++){Q[i].r2=b;Q[i].open=Q[i].ask=null;Q[i].shown=0}const i=Q[b.q0].v?b.q0:b.q0+1;if(i!=pos)go(i);else show(0);prep().catch(()=>{})}
+// Shows the next word, or the whole verse with its recitation.
+function reveal(all){const q=Q[pos],d=ready1(item(q).s)&&row(q);if(!d||cur.next)return;const P1=parts(q),upto=k=>count(d[1].slice(0,P1[k]?.[0])),n=count(d[1]);
+ if(!all&&part<P1.length&&(q.shown||0)>=upto(part)){part++;show(0);return}
+ q.shown=all?n:(q.shown||0)+1;if(!all)q.hints=(q.hints||0)+1;if(q.shown<n){const w=cur.querySelector('.w.h');if(w)w.className='w x';cur.h=vis(pos);return}
+ q.open=q.ask=true;if(all&&part){part=0}for(const w of cur.querySelectorAll('.w.h'))w.className=all?'w':'w x';cur.h=vis(pos);if(part)part=0;show(0);play()}
+function mark(g){const q=Q[pos],k=key(q),now=Date.now(),b=q.box;if(!q.ask||!P)return;const p=here(q),was=!!M.mem[k],before=F.done(M,p,now);F.grade(M,k,g,now);score[0]+=g>0;score[1]++;
+ const over=F.done(M,p,now);if(!g&&(was||eye)&&!M.learn.includes(p.i))F.study(M,p,true);if(over){if(M.learn.includes(p.i))F.study(M,p,false);if(!before)M.gain=Math.min(M.gain+3,(4-M.start)*60)}keepM();
+ $('hue').style.background=['#d8404d','#d39a35','#37b57d'][g];$('hue').animate([{opacity:.42},{opacity:0}],{duration:600,easing:'ease-out'});
+ q.ask=false;q.hints=0;const ey=eye,end=ey?pos>=ey.q1:b&&pos==b.q1;if(eye&&end){const s=score;score=[0,0];test(false);say(over&&!before?I.passed:I.tested(...s))}else if(end)say(over&&!before?I.passed:b.kind=='learn'&&!over?I.later2:'');
+ if(feed&&end)fresh1();if(pos+1<Q.length){go(pos+1,1);if(!on&&!hid()&&!(ey&&!feed))later1()}else info()}
+const later1=()=>{on=true;later()};
+// Draws the buttons that depend on the mode: the switch, the line under it, the checking buttons.
+function deck(){const q=Q[pos],h=hid(q),a=!!q.ask,p=here(q),b=q.box,no=(i,f)=>$(i).classList.toggle('no',!!f);$('m0').setAttribute('aria-pressed',!feed);$('m1').setAttribute('aria-pressed',feed);
+ no('ctl',h||a);no('chk',!h&&!a);no('rp',feed||h||a);no('lb',!feed||!p||b.kind=='check'||F.done(M,p,Date.now()));no('ls',feed);no('hv',!feed);no('all',feed);no('tag',!feed);
+ $('eye').setAttribute('aria-pressed',!!eye);put1($('eye').lastChild,'textContent',eye?I.testOff:I.test);no('eye',feed&&b.kind!='listen');
+ if(h||a)put1($('chk'),'innerHTML',a?[I.forgot,I.hard,I.knew].map((x,i)=>`<button data-g="${i}">${x}</button>`).join(''):`<button data-r="1">${I.word}</button><button class="hi" data-r="2">${I.showAll}</button>`);
+ const now=Date.now();let n=0,d=0;for(const k in M.mem){if(F.active(M,k,now))n++;if(F.due(M,k,now))d++}put1($('mn'),'textContent',I.heart);put1($('mc'),'textContent',d);no('mc',!d);
+ if(!feed)return;const L=M.learn.includes(p.i);$('lb').classList.toggle('on',L);$('lb').setAttribute('aria-pressed',L);put1($('lb').lastChild,'textContent',L?I.learning:I.learnIt);const l=M.love.includes(p.i);$('hv').classList.toggle('on',l);$('hv').setAttribute('aria-pressed',l);
+ const pre=p.pre.find(x=>P[x].vs.some(k=>F.active(M,k,now)))??p.pre.find(x=>M.heard[x]>0),t=I.topics[b.k];put1($('tag'),'innerHTML',b.kind=='check'?`<b>${I.why.check}</b>`:`<b>${b.why=='topic'?t:I.why[b.why]}</b>${b.why=='topic'?'':' · '+t}${pre!=null&&b.why!='more'?' · '+esc(I.builds(name1(P[pre]))):''}`)}
+const name1=p=>{const t=T.find(t=>t.s==p.surah),v=k=>k.split(':')[1],a=v(p.vs[0]),b=v(p.vs.at(-1));return named(t)+' '+(a==b?a:a+'–'+b)};
+$('m0').onclick=()=>mode(false);$('m1').onclick=()=>mode(true);$('eye').onclick=()=>{if(Q.length)test(!eye)};
+$('chk').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.g?mark(+b.dataset.g):reveal(b.dataset.r=='2')};
+$('hv').onclick=()=>{const p=here();F.love(M,p,!M.love.includes(p.i));keepM();info()};
+// "Learn by heart": the first verses of this passage follow at once, to hear again and then recall.
+$('lb').onclick=()=>{const p=here(),f=!M.learn.includes(p.i);F.study(M,p,f);keepM();trim();if(f){const v=F.chunk(M,p,Date.now());add({kind:'learn',i:p.i,play:v,ask:v,why:'learn',k:box().k});say(I.added)}ensure();ready();info()};
+// ---- the sheet "By heart" ----
+function sheet(){const now=Date.now(),A1=Object.keys(M.mem),n=A1.filter(k=>F.active(M,k,now)).length,d=A1.filter(k=>F.due(M,k,now)).length,L=Math.floor(F.level(M));
+ const tops=I.topics.map((t,k)=>{const l=P.filter(p=>p.score[k]>=.5),c=l.filter(p=>F.done(M,p,now)).length;return`<button data-k="${k}" class="${M.pick.includes(k)?'on':''}" aria-pressed="${M.pick.includes(k)}">${t}<small>${I.nOf(c,l.length)}</small><u style="width:${100*c/l.length}%"></u></button>`}).join('');
+ const by={};for(const t of T)(by[t.s]??=[]).push(t);const U=[...new Set(T.map(t=>t.s))].map(s=>{const n=Math.max(...by[s].map(t=>t.b)),ks=Array.from({length:n},(_,i)=>s+':'+(i+1)),a=ks.filter(k=>F.active(M,k,now)),weak=a.some(k=>F.due(M,k,now))||ks.some(k=>M.mem[k]&&!M.mem[k][2]);
+  return`<div class="kn"><span><b>${esc(named(by[s][0]))}</b><small>${I.nOf(a.length,n)}</small></span><button data-s="${s}" data-n="${n}" class="${a.length==n?'on':''}" aria-pressed="${a.length==n}">${a.length==n?I.known:I.iKnow}</button><u class="${weak?'mid':''}" style="width:${100*a.length/n}%"></u></div>`}).join('');
+ $('m2').innerHTML=`<div class="st"><div><b>${n}</b>${I.stKnow}</div><div><b>${d}</b>${I.stDue}</div><div><b>${M.learn.length}</b>${I.stLearn}</div></div><p class="note">${I.how}</p><h3>${I.likes}</h3><p class="note">${I.likes2}</p><div class="tp">${tops}</div><h3>${I.lvl}</h3><p class="note">${I.lvl2}</p><div class="lv">${I.lvls.map((x,i)=>`<button data-v="${i+1}" class="${L==i+1?'on':''}" aria-pressed="${L==i+1}">${x}</button>`).join('')}</div><h3>${I.mine2}</h3><p class="note">${I.mine3}</p>${U}`}
+$('mb').onclick=()=>{if(Q.length)prep().then(()=>{sheet();$('mem').showModal();$('mem').querySelector('.body').scrollTop=0},()=>say(I.noText))};
+$('m2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v,s,n}=b.dataset;
+ if(k){const i=M.pick.indexOf(+k);i<0?M.pick.push(+k):M.pick.splice(i,1)}
+ if(v){M.start=+v;M.gain=0}
+ if(s)F.known(M,Array.from({length:+n},(_,i)=>s+':'+(i+1)),!b.classList.contains('on'),Date.now());
+ keepM();const y0=$('mem').querySelector('.body').scrollTop;sheet();$('mem').querySelector('.body').scrollTop=y0;fresh1();info()};
 
 // ---- text size ----
 function sliders(){for(const i of[$('sa'),$('se')]){const l=lim(i.dataset.k);i.min=l.min;i.max=l.max;i.value=l.v;i.style.setProperty('--f',(l.v-l.min)/(l.max-l.min));i.nextElementSibling.textContent=l.v}}
@@ -391,9 +501,10 @@ let BIS=['',''];words();
  for(const t of T){t.rs=[];t.q0=Q.length;t.len=0;t.a=t.rukus[0][0];t.b=t.rukus.at(-1)[1];
   t.rukus.forEach(([a,b],i)=>{const id=t.ids?t.ids[i]:t.s+'-'+(i+1),[L,st]=A[id],r=R.length;t.rs.push(r);t.len+=L;const x={t,a,b,id,q0:Q.length};R.push(x);
    if(st[0]>1)Q.push({r,v:0,n:1,t0:0,t1:st[0]});st.forEach((s,k)=>Q.push({r,v:a+k,n:upto[t.s]+a+k,t0:s,t1:st[k+1]??L}));x.q1=Q.length-1});t.q1=Q.length-1}
+ ALL=Q;Q.forEach((q,i)=>{if(q.v)W[item(q).s+':'+q.v]=i});
  const w=(s,v)=>Q.findIndex(q=>q.v==v&&item(q).s==s),p=get('at'),g=get('range');
  if(p)pos=Math.max(0,p[1]?w(p[0],p[1]):Q.findIndex(q=>!q.v&&R[q.r].id==p[2]));
  if(g){const a=w(...g.a),b=w(...g.b);if(a>=0&&b>=a&&item(Q[a])==item(Q[b])&&pos>=a&&pos<=b)rg={a,b,n:g.n}}
- await document.fonts.load('40px Hafs','بسم').catch(()=>{});show(0);document.fonts.ready.then(sizes);
+ await document.fonts.load('40px Hafs','بسم').catch(()=>{});if(get('mode'))await mode(true).catch(()=>{});if(!cur)show(0);await prep().catch(()=>{});info();document.fonts.ready.then(sizes);
 }catch(e){console.error(e);[$('nm').textContent,$('vn').textContent]=I.broken}})();
 }</script></body></html>
