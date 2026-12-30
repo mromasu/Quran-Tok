@@ -35,6 +35,7 @@ class TilawaEar extends Ear {
   bool get ready => _t != null;
   @override
   Future<void> load(void Function(int) progress) => _loading ??= Tilawa.create(TilawaOptions(
+        tier: TilawaTier.lite,
         telemetry: false,
         onProgress: (p) => progress(p.stage == 'model' && p.loaded < p.total ? (p.fraction * 100).round().clamp(0, 99) : 0),
       )).then<void>((t) => _t = t).catchError((Object e) {

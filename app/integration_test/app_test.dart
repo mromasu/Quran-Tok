@@ -80,6 +80,7 @@ void main() {
     final v = r.q.v;
     await t.fling(find.byType(app.Home), const Offset(0, -300), 1500);
     expect(await until(() => r.q.v > v && r.sound.position > .3 && r.on, 15), true, reason: 'the recitation goes on after a swipe');
+    expect(r.sound.duration, closeTo(r.q.len, 1), reason: 'and it is the recording of the verse on the screen');
     await tap('Pause');
     expect(r.sound.playing, false);
     r.go(r.quran.at['2:255']!);
