@@ -254,7 +254,9 @@ let au=$('au'),spare=new Audio(),held=0,loaded=-1,busy=0,swap=false,hold=false,t
  tail=false; // the next verse is already on the screen while the last moment of this one is still playing
 spare.preload='auto';
 const clock=()=>au.currentTime+Q[pos].t0;
-const web=n=>'https://cdn.islamic.network/quran/audio/64/ar.alafasy/'+n+'.mp3';
+// Two files there are old, faulty versions (37:152 starts with 13 seconds of other recitation, 78:40 is another take); EveryAyah has the corrected ones.
+const mended={3940:'037152',5712:'078040'};
+const web=n=>mended[n]?'https://everyayah.com/data/Alafasy_64kbps/'+mended[n]+'.mp3':'https://cdn.islamic.network/quran/audio/64/ar.alafasy/'+n+'.mp3';
 const load=n=>{if(n&&n!=held&&n!=loaded){held=n;spare.src=web(n);spare.load()}};
 // Plays the current slide from time t in its section (default: from its start).
 async function play(t){clearTimeout(soon);tail=false;const my=++busy,q=Q[pos];on=true;info();

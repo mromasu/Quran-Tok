@@ -11,7 +11,7 @@ For personal, non-commercial use.
 - **English:** Saheeh International.
 - **Russian:** Elmir Kuliev, text from [Tanzil](https://tanzil.net/trans/).
 - **Kazakh:** Khalifa Altai Charity Foundation edition, with scanning errors mended; 2:228 and 2:281 are from Khalifa Altai's 1991 translation ([QuranEnc](https://quranenc.com/en/browse/kazakh_altai/1), V1.0.0).
-- **Recitation:** Mishary Rashid Alafasy ([official app](https://www.alafasy.co)), streamed from [alquran.cloud](https://alquran.cloud/terms-and-conditions), which allows personal and educational use. No recordings are stored here.
+- **Recitation:** Mishary Rashid Alafasy ([official app](https://www.alafasy.co)), streamed from [alquran.cloud](https://alquran.cloud/terms-and-conditions), which allows personal and educational use. 37:152 and 78:40 come from [EveryAyah](https://everyayah.com), which has corrected versions of them. No recordings are stored here.
 - **Interface fonts:** Onest and Readex Pro, SIL Open Font License 1.1.
 
 The recitation and the translations belong to their owners.
