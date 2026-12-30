@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Quran playlist</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="The whole Quran to listen to, verse by verse, in revelation order, with English, Kazakh and Russian translations.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b0811">
+<meta name="apple-mobile-web-app-title" content="Quran">
+<link rel="manifest" href="site.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png">
+<style>
+@font-face{font-family:"Onest";src:url(f/onest-cyrillic-ext.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url(f/onest-cyrillic.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url(f/onest-latin-ext.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url(f/onest-latin.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Readex Pro";src:url(f/readex-latin-ext.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Readex Pro";src:url(f/readex-latin.woff2) format("woff2");font-weight:300 600;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Hafs;src:url(hafs.ttf);font-display:swap}
+:root{color-scheme:dark;--ink:#fdf1ee;--soft:#dcb9bd;--land:#2c0f1c;--bar:#1b0811;--line:#ffffff2b;--hot:#ff9a86;--cut:8%;--t:48px;--b:26px;--f:"Readex Pro",system-ui,sans-serif}
+/* Readex Pro has no Cyrillic letters, so Kazakh and Russian use Onest for the whole page */
+:root:not([lang=en]){--f:"Onest","Readex Pro",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{height:100dvh}
+body{margin:0;display:flex;flex-direction:column;background:var(--bar);color:var(--ink);font:400 16px/1.45 var(--f);overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px}
+button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+svg{display:block;fill:currentColor}
+#stage{flex:1;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;background:#05151a}
+.sky{position:absolute;inset:0;background:linear-gradient(var(--up),var(--low) calc(100% - var(--cut)))}
+.hills{position:absolute;left:0;bottom:calc(var(--cut) - 1px);width:100%;height:clamp(48px,14vh,160px)}
+.far{fill:color-mix(in srgb,var(--low),var(--land) 42%)}.lit{fill:color-mix(in srgb,var(--low),var(--land) 24%)}.mid{fill:color-mix(in srgb,var(--low),var(--land) 72%)}.near{fill:var(--land)}.palm{fill:color-mix(in srgb,var(--low),var(--land) 58%)}
+#land{position:absolute;inset:auto 0 0;height:var(--cut);background:var(--land)}
+/* #slides is one long strip of verses, each exactly one screen tall. Only the strip moves, so two verses can never overlap. */
+#slides{position:absolute;inset:0;will-change:transform}
+.s{position:absolute;left:0;width:100%;height:100%;contain:strict;will-change:transform;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:var(--t) 18px var(--b)}
+.g{flex:none;width:100%;display:flex;flex-direction:column;align-items:center}
+/* the pair sits in the exact middle; this spare space gives way when a long verse needs the room */
+.s::after{content:"";flex:0 1 calc(var(--t) - var(--b))}
+.a,.e{flex:none;width:100%}
+.a{font-family:Hafs,"Amiri Quran",serif;line-height:1.95;direction:rtl}
+.a b{display:block;font:600 .5em/1.3 var(--f);margin-bottom:.5em;direction:ltr}
+.a b span{display:block;font-weight:300;font-size:.72em;color:var(--soft)}
+.e{line-height:1.38;font-weight:300;text-wrap:balance;max-width:44em;padding-top:.6em}
+.p{position:absolute;left:18px;right:18px;bottom:2px;display:flex;justify-content:center;opacity:0;transition:opacity .15s}.cur .p{opacity:1;transition:opacity .3s .1s}
+/* verses on their way out fade into the sky before they reach the buttons at the top */
+#veil{position:absolute;inset:0 0 auto;height:var(--t);pointer-events:none;transition:background-color 1.4s;-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.p button{border:0;min-height:0;padding:9px 3px;border-radius:0}.p i{display:block;width:22px;height:4px;border-radius:2px;background:#ffffff45;transition:background .25s}.p .on i{background:var(--hot)}
+#ud{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ctl button{transition:background .2s,scale .2s}#ctl button:active{background:#ffffff26;scale:.94}#ctl #pp:active{background:#e8d6d2}
+#tools{position:absolute;right:8px;top:4px;display:flex}#tools button{width:44px;padding:0;display:grid;place-items:center;border:0;color:#ffffffc4}#tools svg{width:22px}#aa{font-size:20px;line-height:1}#aa small{font-size:.72em}
+#lg{position:absolute;left:8px;top:4px;border:0;padding:0 8px;display:flex;gap:6px;align-items:center;color:#ffffffc4;font-size:14px;font-weight:600}#lg svg{width:20px;flex:none}
+#say{position:absolute;left:88px;right:88px;top:10px;margin:0;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}#say.on{opacity:1}#say::before{content:"";position:absolute;inset:-6px -8px;background:#1b0811e0;border-radius:10px;z-index:-1}#say{z-index:1}
+#bar{background:var(--bar);padding:0 max(14px,calc(50vw - 640px)) calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template:"t t" "n r" 52px "c c" 60px/minmax(0,1fr) auto;gap:0 10px;align-items:center}
+#track{grid-area:t;height:42px;position:relative;touch-action:none;cursor:pointer;margin-inline:-2px}
+#all,#segs{position:absolute;left:0;right:0;display:flex;gap:2px}#all{top:9px;height:3px}#segs{top:22px;height:8px}
+#track i{flex:1 0 0;background:#ffffff38;border-radius:2px;overflow:hidden}#track u{display:block;height:100%;background:var(--hot);transform:scaleX(0);transform-origin:0 0}
+#segs i,#all{transition:transform .2s,background .2s}#segs .now{transform:scaleY(1.7)}#segs .rg{background:#ffffff85}#track.up #all{transform:scaleY(2.4)}
+#now{grid-area:n;border:0;padding:0;text-align:start;line-height:1.25}#now b{display:block;font-weight:600;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#now span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+#rp{grid-area:r;display:flex;gap:9px;align-items:center;font-size:14px;line-height:1.2;text-align:start;font-variant-numeric:tabular-nums}#rp svg{width:20px;flex:none}#rp.on{background:var(--hot);color:#2c0f1c;border-color:var(--hot);font-weight:600}#rp span span{display:block}
+#ctl{grid-area:c;display:flex;justify-content:space-between;align-items:center;max-width:420px;width:100%;margin-inline:auto}
+#ctl button{border:0;width:52px;height:48px;padding:0;display:grid;place-items:center;border-radius:14px}#ctl svg{width:26px}
+#ctl #pp{width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--bar)}#pp svg{width:28px}
+#pp.wait{position:relative}#pp.wait svg{opacity:.25}#pp.wait::after{content:"";position:absolute;inset:7px;border-radius:50%;border:3px solid var(--bar);border-right-color:transparent;animation:r 1s linear infinite}@keyframes r{to{rotate:1turn}}
+dialog{border:0;padding:0;background:var(--land);color:var(--ink);width:100%;max-width:560px;margin:auto auto 0;border-radius:20px 20px 0 0;max-height:88%;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:in .32s cubic-bezier(.2,.8,.2,1)}dialog::backdrop{background:#0b0508a8;animation:dim .25s}
+dialog.bye[open]{animation:out .2s cubic-bezier(.4,0,.9,.5) forwards}dialog.bye::backdrop{animation:undim .2s forwards}
+@keyframes in{from{transform:var(--from,translateY(calc(100% + 12px)))}}@keyframes out{to{transform:var(--from,translateY(calc(100% + 12px)))}}@keyframes dim{from{opacity:0}}@keyframes undim{to{opacity:0}}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 10px}h2{font-size:24px;line-height:1.1;font-weight:600;margin:0}
+.body{overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px))}
+#find{width:calc(100% - 32px);margin:0 16px 10px;font-size:16px}
+h3{font-size:18px;font-weight:600;margin:18px 0 6px}
+.it{border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 69px}
+.row{display:flex;align-items:center}.row button{border:0}
+.pick{flex:1;display:grid;grid-template-columns:2.1em minmax(0,1fr) auto;gap:10px;text-align:start;padding:10px 0;align-items:center;border-radius:8px}
+.pick>i{font-style:normal;color:var(--soft);font-variant-numeric:tabular-nums}.pick b{display:block;font-weight:600}.pick small{display:block;font-size:14px;color:var(--soft)}.pick>span:last-child{font:24px/1.5 Hafs,serif}
+.more{width:44px;padding:0;display:grid;place-items:center;flex:none}.more svg{width:18px;transition:rotate .2s}.more[aria-expanded=true] svg{rotate:180deg}
+.cur .pick b,.cur .pick>i{color:var(--hot)}
+.in p{margin:4px 0 12px;font-size:14px;color:var(--soft)}.in a,.src a{color:inherit}
+.sec{width:100%;text-align:start;display:flex;justify-content:space-between;gap:10px;align-items:center;background:#ffffff12;border:0}.sec small{font-size:14px;color:var(--soft)}
+.vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;margin:8px 0 16px}.vs button{padding:0;font-variant-numeric:tabular-nums}.vs .on{background:var(--hot);color:#2c0f1c;border-color:var(--hot);font-weight:600}
+.ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.ch button{padding:0}.ch .on{background:var(--hot);color:#2c0f1c;border-color:var(--hot);font-weight:600}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.ft label{font-size:14px;color:var(--soft)}.ft select{width:100%;font-size:16px;color:var(--ink);background:#ffffff12;margin-top:4px}.ft option{color:#111;background:#fff}
+.sl{display:grid;grid-template-columns:5em minmax(0,1fr) 1.7em;gap:14px;align-items:center;min-height:48px}.sl output{text-align:end;font-variant-numeric:tabular-nums}h2 small{display:block;font-size:14px;line-height:1.35;font-weight:400;color:var(--soft);margin-top:4px}.head>div{display:flex;gap:8px;flex:none}
+input[type=range]{appearance:none;-webkit-appearance:none;border:0;padding:0;margin:0;width:100%;height:44px;border-radius:12px;touch-action:none;cursor:pointer;background:linear-gradient(var(--hot),var(--hot)) 0/calc(14px + (100% - 28px)*var(--f,0)) 6px no-repeat,linear-gradient(#ffffff38,#ffffff38) 0/100% 6px no-repeat;background-position:0 50%}
+input[type=range]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--ink)}input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--ink)}
+#siz::backdrop{background:none}#siz .body{padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.la{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;text-align:start;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;min-height:64px}.la b{display:block;font-weight:600;font-size:18px}.la small{display:block;font-size:14px;color:var(--soft)}.la svg{width:24px;color:var(--hot);opacity:0}.la[aria-pressed=true] svg{opacity:1}.la[aria-pressed=true] b{color:var(--hot)}#lan b,#lan small{font-family:"Onest","Readex Pro",system-ui,sans-serif}
+.src{font-size:14px;color:var(--soft);margin:22px 0 0}
+@media(min-width:760px){
+ #veil{display:none}:root{--t:26px}.s{padding-inline:80px}#say{left:110px;right:110px}#tools{right:16px;top:10px;flex-direction:column}#lg{left:10px;top:10px;flex-direction:column;gap:3px;min-width:60px;min-height:52px;justify-content:center}
+ #bar{grid-template:"t t t" "n c r" 72px/minmax(0,1fr) 340px minmax(0,1fr);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#rp{justify-self:end}
+ dialog{margin:auto;border-radius:20px}#rep,#lan{--from:translateY(100vh)}#lan{max-width:420px}#siz{margin-bottom:10px}#list{--from:translateX(100%);margin:0 0 0 auto;height:100%;max-height:100%;border-radius:0;max-width:440px}
+}
+@media(max-width:759px) and (max-height:620px){#bar{grid-template:"t t" "n r" 48px "c c" 56px/minmax(0,1fr) auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#track{height:34px}#all{top:6px}#segs{top:17px;height:7px}}
+@media(max-height:460px) and (min-width:560px){#bar{grid-template:"t t t" "n c r" 52px/minmax(0,1fr) 270px minmax(0,1fr);padding-bottom:4px}#track{height:30px}#all{top:5px}#segs{top:15px;height:7px}#ctl #pp{width:48px;height:48px}:root{--t:8px;--b:22px}.s{padding-inline:84px}.s::after{display:none}.s::before{content:"";flex:0 1 14px}}
+@media(prefers-reduced-motion:reduce){dialog[open],dialog.bye[open],dialog::backdrop,dialog.bye::backdrop{animation-duration:1ms}#pp.wait::after{animation-duration:4s}}
+</style></head><body>
+<main id="stage" data-l="verse">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="mk"><path class="far" d="M0 240V130C50 146 90 112 140 108S230 140 280 128 350 84 400 92 450 120 480 112C520 84 548 34 584 20 604 12 622 16 634 28 664 52 690 98 730 116S800 96 850 84 930 120 980 112 1080 78 1130 92 1170 122 1200 130V240Z"/><path class="lit" d="M612 15C622 16 630 22 634 28 664 52 690 98 730 116L752 210H700C672 150 644 104 636 70 630 48 624 30 612 15ZM850 84C880 84 930 120 980 112L1004 210H930C904 150 880 110 850 84ZM400 92C430 94 450 120 480 112L494 210H444C432 150 416 116 400 92Z"/><path class="mid" d="M0 240V176C70 158 130 176 200 182S330 146 400 158 520 200 600 192 760 154 840 162 980 198 1060 180 1150 170 1200 176V240Z"/><path class="near" d="M0 240V220C150 206 300 230 480 222S820 208 960 218 1130 226 1200 220V240Z"/></g>
+<g id="pm"><path d="M46 200C49 140 45 100 51 58L57 58C53 100 57 140 56 200Z"/><path d="M54 58C40 40 18 42 4 62 20 52 38 52 54 58ZM54 58C38 54 20 66 16 90 28 70 42 62 54 58ZM54 58C46 34 28 22 10 26 30 30 44 42 54 58ZM54 58C52 36 56 18 72 8 63 24 58 40 54 58ZM54 58C66 34 84 26 102 32 82 36 66 44 54 58ZM54 58C72 42 94 46 106 66 90 54 72 54 54 58ZM54 58C72 56 88 70 90 94 80 74 68 62 54 58Z"/></g>
+<g id="md"><path class="far" d="M0 240V168C100 152 170 122 260 114S420 128 520 118 640 92 740 100 880 122 960 128 1100 164 1200 168V240Z"/><path class="lit" d="M740 100C800 104 880 122 960 128 1040 136 1100 164 1200 168 1130 184 1060 200 1000 215H930C860 180 800 122 740 100ZM260 114C330 112 420 128 520 118L566 215H410C360 170 304 130 260 114Z"/><path class="mid" d="M0 240V198C40 190 70 200 110 196S170 180 210 188 270 204 320 198 400 186 450 194 560 208 640 202 760 188 820 196 900 184 950 188 1040 202 1090 194 1170 194 1200 198V240Z"/><g class="palm"><use href="#pm" transform="translate(262 66) scale(.86)"/><use href="#pm" transform="translate(338 104) scale(.62)"/><use href="#pm" transform="translate(204 112) scale(.58)"/><use href="#pm" transform="translate(846 82) scale(.76)"/><use href="#pm" transform="translate(924 58) scale(.9)"/><use href="#pm" transform="translate(790 122) scale(.52)"/><use href="#pm" transform="translate(60 88) scale(.72)"/><use href="#pm" transform="translate(1064 96) scale(.68)"/></g><path class="near" d="M0 240V219C150 210 300 226 480 220S820 212 960 218 1130 224 1200 219V240Z"/></g></defs></svg>
+<div id="skies" aria-hidden="true"></div>
+<div id="land"></div><div id="slides"></div><div id="veil"></div><p id="say" role="status"></p>
+<button id="lg" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm6.9 6h-2.9a15.600 15.600 0 00-1.400-3.600A8 8 0 0118.900 8zM12 4c.8 1.200 1.500 2.500 1.900 4h-3.800c.4-1.500 1.100-2.800 1.900-4zM4.300 14a8 8 0 010-4h3.300a16.500 16.500 0 000 4zm.8 2H8c.3 1.300.8 2.500 1.400 3.600A8 8 0 015.100 16zM8 8H5.100a8 8 0 014.300-3.600A15.700 15.700 0 008 8zm4 12c-.8-1.200-1.500-2.500-1.900-4h3.800c-.4 1.500-1.100 2.800-1.900 4zm2.300-6H9.700a14.700 14.700 0 010-4h4.600a14.700 14.700 0 010 4zm.3 5.600c.6-1.100 1.100-2.300 1.400-3.600h2.900a8 8 0 01-4.300 3.600zM16.400 14a16.500 16.500 0 000-4h3.300a8 8 0 010 4z"/></svg><span id="lc"></span></button>
+<div id="tools"><button id="aa" data-l="size"><span><small>A</small>A</span></button><button id="fs" data-l="full" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zM15 4h5v5h-2V6h-3zM4 15h2v3h3v2H4zM18 15h2v5h-5v-2h3z"/></svg></button></div>
+<div id="ud"><button id="pv" tabindex="-1" data-w="pv"></button><button id="nv" tabindex="-1" data-w="nv"></button></div>
+</main>
+<footer id="bar">
+<div id="track" aria-hidden="true"><div id="all"></div><div id="segs"></div></div>
+<button id="now" data-l="choose"><b id="nm" data-w="load"></b><span id="vn"></span></button>
+<div id="ctl"><button id="sp" data-l="speed">1×</button><button id="ps" data-l="ps"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button><button id="pp"></button><button id="ns" data-l="ns"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button><button id="ls" data-l="all"><svg viewBox="0 0 24 24"><path d="M3 5h18v2.4H3zM3 10.8h18v2.4H3zM3 16.6h11V19H3z"/></svg></button></div>
+<button id="rp"><svg viewBox="0 0 24 24"><path d="M7 7h9v3l5-4.2L16 1.6v3H4.6V12H7zM17 17H8v-3l-5 4.2 5 4.2v-3h11.4V12H17z"/></svg><span id="rl"></span></button>
+</footer>
+<dialog id="list" data-l="surahs"><div class="head"><h2 data-w="surahs"></h2><button data-x data-w="close"></button></div><input id="find" type="search" data-l="find"><div class="body"><div id="rows"></div>
+<p class="src" id="cr"></p></div></dialog>
+<dialog id="rep" data-l="repeat"><div class="head"><h2 data-w="repeat"></h2><button data-x data-w="done"></button></div><div class="body"><h3 data-w="each"></h3><div class="ch" id="ea"></div><h3 id="rh"></h3><div class="ft"><label for="ra"><span data-w="from"></span><select id="ra"></select></label><label for="rb"><span data-w="to"></span><select id="rb"></select></label></div><div class="ft"><button id="r1" data-w="sec1"></button><button id="r2" data-w="sur1"></button></div><div class="ch" id="rn"></div><p class="src" id="rx"></p></div></dialog>
+<dialog id="siz" data-l="size"><div class="head"><h2><span data-w="size"></span><small data-w="shrink"></small></h2><div><button id="s0" data-w="reset"></button><button data-x data-w="done"></button></div></div><div class="body"><label class="sl"><span data-w="arabic"></span><input type="range" id="sa" data-k="a"><output></output></label><label class="sl"><span data-w="mine"></span><input type="range" id="se" data-k="e"><output></output></label></div></dialog>
+<dialog id="lan" data-l="lang"><div class="head"><h2 data-w="lang"></h2><button data-x data-w="close"></button></div><div class="body" id="ln"></div></dialog>
+<audio id="au" preload="auto" playsinline></audio>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('playlist.'+k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem('playlist.'+k,JSON.stringify(v))}catch{}};
+const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',DOWN='<svg viewBox="0 0 24 24"><path d="M12 17L3 8l2-2 7 7 7-7 2 2z"/></svg>';
+// T: surahs (three of them in two parts) in listening order. R: their sections. Q: every slide position, one per verse, plus one for the opening bismillah (v=0).
+// A[section id] = [length, verse starts] in seconds.
+let T=[],R=[],Q=[],A={},pos=0,part=0,on=false,drag=false;
+let each=get('each',1),speed=get('speed',1),rg=null,said=0,round=0; // each 0 = until stopped. rg = {a,b,n}: slide positions and number of rounds, n 0 = until stopped.
+const texts=new Map(),text=s=>{if(!texts.has(s)){const p=fetch('t/'+s+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{p.d=d;return d});texts.set(s,p);p.catch(()=>texts.delete(s))}return texts.get(s)};
+const item=(q=Q[pos])=>R[q.r].t,label=t=>named(t)+(t.part?' '+t.a+'–'+t.b:''),row=q=>texts.get(item(q).s)?.d?.[(q.v||1)-1];
+
+// ---- the languages ----
+// Each language: the words of the page, and in who the translation of the verses. n, a, b, i are numbers.
+const LANGS={
+en:{code:'EN',own:'English',who:'Saheeh International',city:{Mecca:'Mecca',Medina:'Medina'},
+ verse:'Verse',load:'Loading',size:'Text size',full:'Full screen',pv:'Previous verse',nv:'Next verse',choose:'Choose a surah or verse',speed:'Playback speed',ps:'Previous surah',ns:'Next surah',play:'Play',pause:'Pause',all:'All surahs',repeat:'Repeat',surahs:'Surahs',close:'Close',done:'Done',lang:'Language',
+ find:'Find a surah or verse',hint:'Name, number, or a verse such as 2:255',each:'Play each verse',from:'From verse',to:'To verse',sec1:'This section',sur1:'Whole surah',shrink:'Long verses shrink to fit.',reset:'Reset',arabic:'Arabic',mine:'English',
+ noText:'The text did not load. Check the connection.',noAudio:'The audio did not load. Check the connection and press play.',tap:'Press play to start.',cant:'This device could not play the audio.',end:'This was the last verse.',broken:['The page did not load fully','Close it and open it again.'],none:'No surah matches. Try another spelling or its number.',
+ at:(v,n)=>v?'Verse '+v+' of '+n:'Opening · '+n+' verses',atPart:(v,p,a,b)=>(v?'Verse '+v:'Opening')+' · part '+p+', '+LANGS.en.span(a,b),atSec:(i,n)=>'section '+i+' of '+n,span:(a,b)=>a==b?'verse '+a:'verses '+a+'–'+b,count:n=>n+' verses',sec:i=>'Section '+i,first:'Play from the start',more:x=>'Sections and verses of '+x,slide:(i,n)=>'Part '+i+' of '+n,
+ of:(i,n)=>n?i+' of '+n:'always',one:'Verse',once:'Once',off:'Off',ever:'Until I stop it',range:x=>'Repeat a range in '+x,pick:'Pick the verses, then how many times to play them.',will:(a,b,n)=>(a==b?'Verse '+a:'Verses '+a+' to '+b)+' will play '+(n?n+' times, then the playlist goes on.':'until you move out of the range.'),song:(x,v)=>x+(v?', verse '+v:''),
+ src:`Order: the traditional order published by <a href="https://tanzil.net/docs/revelation_order">Tanzil</a>, with Al-Alaq, Al-Muddaththir and Al-Muzzammil each read in two parts because narrations say that their parts came at different times. Sections are the traditional rukus. Long verses are shown as several slides, matched to the reciter's pauses by a program. Arabic: King Fahd Complex text and font, Hafs reading. English: Saheeh International. Recitation: <a href="https://www.alafasy.co">Mishary Rashid Alafasy</a>, streamed from <a href="https://alquran.cloud">alquran.cloud</a>. For personal, non-commercial use.`},
+kk:{code:'ҚАЗ',own:'Қазақша',who:'«Халифа Алтай» қорының аудармасы',city:{Mecca:'Мекке',Medina:'Мәдина'},
+ verse:'Аят',load:'Жүктелуде',size:'Мәтін өлшемі',full:'Толық экран',pv:'Алдыңғы аят',nv:'Келесі аят',choose:'Сүрені не аятты таңдау',speed:'Оқу жылдамдығы',ps:'Алдыңғы сүре',ns:'Келесі сүре',play:'Ойнату',pause:'Кідірту',all:'Барлық сүрелер',repeat:'Қайталау',surahs:'Сүрелер',close:'Жабу',done:'Дайын',lang:'Тіл',
+ find:'Сүрені не аятты іздеу',hint:'Атауы, нөмірі не 2:255',each:'Әр аятты қайталау',from:'Қай аяттан',to:'Қай аятқа дейін',sec1:'Осы бөлім',sur1:'Бүкіл сүре',shrink:'Ұзын аяттар сыйғанша кішірейеді.',reset:'Бастапқы',arabic:'Арабша',mine:'Қазақша',
+ noText:'Мәтін жүктелмеді. Байланысты тексеріңіз.',noAudio:'Дыбыс жүктелмеді. Байланысты тексеріп, «Ойнату» түймесін басыңыз.',tap:'Бастау үшін «Ойнату» түймесін басыңыз.',cant:'Бұл құрылғы дыбысты ойната алмады.',end:'Бұл соңғы аят еді.',broken:['Бет толық жүктелмеді','Жауып, қайта ашыңыз.'],none:'Сүре табылмады. Басқаша жазып не нөмірін теріп көріңіз.',
+ at:(v,n)=>v?'Аят '+v+'/'+n:'Басталуы · '+n+' аят',atPart:(v,p,a,b)=>(v?'Аят '+v:'Басталуы')+' · '+p+'-бөлік ('+(a==b?a:a+'–'+b)+')',atSec:(i,n)=>'бөлім '+i+'/'+n,span:(a,b)=>a==b?a+'-аят':a+'–'+b+'-аяттар',count:n=>n+' аят',sec:i=>i+'-бөлім',first:'Басынан тыңдау',more:x=>'Бөлімдері мен аяттары: '+x,slide:(i,n)=>'Бөлік '+i+'/'+n,
+ of:(i,n)=>n?i+'/'+n:'тоқтаусыз',one:'Аят',once:'1 рет',off:'Жоқ',ever:'Тоқтатқанша',range:x=>x+' сүресіндегі аралықты қайталау',pick:'Аяттарды, содан кейін неше рет оқылатынын таңдаңыз.',will:(a,b,n)=>LANGS.kk.span(a,b)+(n?' '+n+' рет оқылады, содан кейін тізім жалғасады.':' осы аралықтан шыққанша қайталана береді.'),song:(x,v)=>x+(v?', '+v+'-аят':''),
+ src:`Реті: <a href="https://tanzil.net/docs/revelation_order">Tanzil</a> жариялаған дәстүрлі рет; Алақ, Мүддәссир және Мүззәммил сүрелері екі бөлікпен оқылады, өйткені риуаяттар бойынша олардың бөліктері әр уақытта түскен. Бөлімдер – дәстүрлі рукуғтар. Ұзын аяттар бірнеше слайдпен көрсетіледі, оларды қаридың кідірістеріне бағдарлама сәйкестендірген. Араб мәтіні мен қарпі: Король Фаһд кешені, Хафс қирағаты. Аударма: «Халифа Алтай» қорының басылымы. Жақшадағы сөздер – аудармашылардың қосымшалары. Электрондық көшірмедегі сканерлеу қателері (әріптер, бос орындар, жақшалар) түзетілді. Көшірмеде 2:228 және 2:281 аяттарының сөздері түсіп қалған, сондықтан бұл екеуі Халифа Алтайдың 1991 жылғы аудармасынан алынды. Оқыған: <a href="https://www.alafasy.co">Мишари Рашид әл-Афаси</a>, дыбысы <a href="https://alquran.cloud">alquran.cloud</a> сайтынан беріледі. Жеке, коммерциялық емес пайдалану үшін.`},
+ru:{code:'РУС',own:'Русский',who:'Перевод Эльмира Кулиева',city:{Mecca:'Мекка',Medina:'Медина'},
+ verse:'Аят',load:'Загрузка',size:'Размер текста',full:'Во весь экран',pv:'Предыдущий аят',nv:'Следующий аят',choose:'Выбрать суру или аят',speed:'Скорость чтения',ps:'Предыдущая сура',ns:'Следующая сура',play:'Слушать',pause:'Пауза',all:'Все суры',repeat:'Повтор',surahs:'Суры',close:'Закрыть',done:'Готово',lang:'Язык',
+ find:'Найти суру или аят',hint:'Название, номер или 2:255',each:'Повторять каждый аят',from:'С аята',to:'По аят',sec1:'Этот раздел',sur1:'Вся сура',shrink:'Длинные аяты станут мельче.',reset:'Сброс',arabic:'Арабский',mine:'Русский',
+ noText:'Текст не загрузился. Проверьте соединение.',noAudio:'Аудио не загрузилось. Проверьте соединение и нажмите «Слушать».',tap:'Нажмите «Слушать», чтобы начать.',cant:'Это устройство не смогло воспроизвести аудио.',end:'Это был последний аят.',broken:['Страница загрузилась не полностью','Закройте её и откройте снова.'],none:'Такой суры не нашлось. Попробуйте другое написание или номер.',
+ at:(v,n)=>v?'Аят '+v+' из '+n:'Начало · '+LANGS.ru.count(n),atPart:(v,p,a,b)=>(v?'Аят '+v:'Начало')+' · часть '+p+' ('+(a==b?a:a+'–'+b)+')',atSec:(i,n)=>'раздел '+i+' из '+n,span:(a,b)=>a==b?'аят '+a:'аяты '+a+'–'+b,count:n=>n+' '+['аят','аята','аятов'][plural(n)],sec:i=>'Раздел '+i,first:'Слушать с начала',more:x=>'Разделы и аяты: '+x,slide:(i,n)=>'Часть '+i+' из '+n,
+ of:(i,n)=>n?i+' из '+n:'без конца',one:'Аят',once:'1 раз',off:'Нет',ever:'Пока не остановлю',range:x=>'Повторять отрывок суры «'+x+'»',pick:'Выберите аяты, затем число повторов.',will:(a,b,n)=>a==b?'Аят '+a+(n?' прозвучит '+n+' '+['раз','раза','раз'][plural(n)]+', затем чтение пойдёт дальше.':' будет повторяться, пока вы не перейдёте к другому.'):'Аяты '+a+'–'+b+(n?' прозвучат '+n+' '+['раз','раза','раз'][plural(n)]+', затем чтение пойдёт дальше.':' будут повторяться, пока вы не выйдете за пределы отрывка.'),song:(x,v)=>x+(v?', аят '+v:''),
+ src:`Порядок: традиционный порядок, опубликованный на <a href="https://tanzil.net/docs/revelation_order">Tanzil</a>; суры «Аль-Алак», «Аль-Муддассир» и «Аль-Муззаммиль» читаются в двух частях, потому что, согласно преданиям, их части пришли в разное время. Разделы – традиционные руку. Длинные аяты показаны несколькими слайдами, которые программа сопоставила с паузами чтеца. Арабский текст и шрифт: Комплекс имени короля Фахда, чтение Хафс. Перевод: Эльмир Кулиев, текст с сайта <a href="https://tanzil.net/trans/">Tanzil</a>. Чтение: <a href="https://www.alafasy.co">Мишари Рашид аль-Афаси</a>, звук передаётся с сайта <a href="https://alquran.cloud">alquran.cloud</a>. Для личного некоммерческого использования.`}};
+const plural=n=>n%10==1&&n%100!=11?0:n%10>1&&n%10<5&&(n%100<10||n%100>20)?1:2;
+let lang=get('lang','en');if(!LANGS[lang])lang='en';let I=LANGS[lang];
+const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.500 18.500L3.500 12.500l2-2 4 4 9-9 2 2z"/></svg>';
+// Puts the words of the chosen language on every button, heading and label that never changes otherwise.
+function words(){document.documentElement.lang=lang;for(const e of document.querySelectorAll('[data-w]'))if(e.id!='nm'||!Q.length)e.textContent=I[e.dataset.w];for(const e of document.querySelectorAll('[data-l]'))e.setAttribute('aria-label',I[e.dataset.l]);
+ for(const k of['ps','ns','aa','fs','ls','sp'])$(k).title=I[$(k).dataset.l];$('find').placeholder=I.hint;$('cr').innerHTML=I.src;$('lc').textContent=I.code;$('lg').title=I.lang;$('lg').setAttribute('aria-label',I.lang+': '+I.own);
+ $('ln').innerHTML=Object.entries(LANGS).map(([k,l])=>`<button class="la" data-k="${k}" lang="${k}" aria-pressed="${k==lang}"><span><b>${l.own}</b><small>${l.who}</small></span>${TICK}</button>`).join('')}
+// The Kazakh or Russian text comes in eight files, split at the surahs in CH. For each surah and verse: [text, where the text of each further slide starts]. Key 0 is the bismillah.
+const CH=[1,3,5,8,12,19,28,43],file=(s,l=lang)=>l+'-'+CH.findLastIndex(a=>a<=s);
+const mine=new Map(),other=(s,l=lang)=>{const k=file(s,l);if(!mine.has(k)){const p=fetch('l/'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>p.d=d);mine.set(k,p);p.catch(()=>mine.delete(k))}return mine.get(k)};
+const need=(s,l=lang)=>Promise.all(l=='en'?[text(s)]:[text(s),other(s,l)]);
+const ready1=s=>texts.get(s)?.d&&(lang=='en'||mine.get(file(s))?.d);
+const sense=q=>{const d=row(q),s=item(q).s,m=lang!='en'&&mine.get(file(s)).d;if(!q.v)return[m?m[0]:BIS[1],[]];if(!m)return[d[2],(d[3]||[]).map(p=>p[1])];const x=m[s][q.v-1];return[x[0],x[1]||[]]};
+const named=t=>lang=='en'?t.name:t[lang][0],means=t=>lang=='en'?t.en:t[lang][1];
+// Changes the language. The new text is fetched first; then the words on the slide fade out and come back in the new language. The recitation does not stop.
+let asked=0;async function speak(l){const my=++asked;if(l==lang)return;const t=Q.length&&item();
+ try{if(t)await Promise.all([need(t.s,l),l=='en'?0:Promise.race([document.fonts.load('300 20px Onest','Қәж'),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})])}catch{if(my==asked)say(I.noText);return}
+ if(my!=asked)return;lang=l;I=LANGS[l];set('lang',l);words();if(!t)return;
+ for(const el of slots.values())if(el!=cur)paint(el,...(el.next||[el.i,el.k]));reword(cur,pos,part);info();meta();const k=T.indexOf(item());for(const n of[T[k+1],T[k-1]])n&&need(n.s).catch(()=>{})}
+
+// ---- the slide ----
+// Text sizes in px: px holds what the reader chose with the sliders, otherwise a size that suits the screen.
+let px=get('size',{});const near=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lim=k=>{const w=innerWidth,m=Math.round,l=k=='a'?{min:18,max:m(near(w*.17,60,110)),def:m(near(w*.05,34,68))}:{min:12,max:m(near(w*.09,34,52)),def:m(near(w*.021,20,30))};l.v=near(px[k]??l.def,l.min,l.max);return l};
+// Sets both sizes on a slide. If the pair is too tall, both shrink together, and neither goes below a readable size unless nothing else fits.
+// The sizes that fit are remembered, so a verse seen again costs nothing.
+let fits=new Map(),fitsFor='';
+const size=el=>{if(!el?.firstChild)return;const[a,e]=el.firstChild.children,key=[innerWidth,el.clientHeight,lim('a').v,lim('e').v,document.fonts.status,lang].join();if(key!=fitsFor){fits.clear();fitsFor=key}
+ const id=el.i+'/'+el.k,f=fits.get(id);if(f){a.style.fontSize=f[0];e.style.fontSize=f[1];return}measure(el,a,e);if(!el.late)fits.set(id,[a.style.fontSize,e.style.fontSize])};
+const measure=(el,a,e)=>{const c=getComputedStyle(el),room=el.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom),z=(b,v)=>b.style.fontSize=v+'px';
+ const wide=(b,v)=>{z(b,v);while(v>10&&b.scrollWidth>b.clientWidth+1)z(b,v*=.95);return v},A=wide(a,lim('a').v),E=wide(e,lim('e').v);
+ const ok=(f,la,le)=>{z(a,Math.max(Math.min(A,la),A*f));z(e,Math.max(Math.min(E,le),E*f));return el.firstChild.offsetHeight<=room};if(ok(1,0,0))return;
+ for(const[la,le]of[[22,15],[0,0]]){let lo=.15,hi=1;if(!ok(lo,la,le))continue;while(hi-lo>.015){const m=(lo+hi)/2;ok(m,la,le)?lo=m:hi=m}ok(lo,la,le);return}};
+const parts=q=>q.v&&row(q)?.[3]||[];
+// The strip. Slot n sits n screens below slot 0 and holds one verse; S is the slot of the current verse.
+// The verses around it are made ready in advance. Every move, near or far, goes to the slot next door.
+const strip=$('slides'),slots=new Map(),calm=matchMedia('(prefers-reduced-motion:reduce)');let S=0;
+const pips=(el,i,k)=>{const n=parts(Q[i]).length,p=el.lastChild;if(p.childElementCount!=(n?n+1:0))p.innerHTML=n?Array.from({length:n+1},(_,j)=>`<button data-p="${j}" aria-label="${I.slide(j+1,n+1)}"><i></i></button>`).join(''):'';[...p.children].forEach((b,j)=>b.classList.toggle('on',j==k))};
+// Writes part k of the verse at position i into a slide. It stays empty while the text is loading.
+function paint(el,i,k){const q=Q[i],t=item(q),d=ready1(t.s)&&row(q),P=parts(q),[a,e]=el.firstChild.children;let ar='',en='';el.next=null;el.out?.cancel();el.out=null;
+ if(d&&!q.v){ar=`<b lang="${lang}">${esc(named(t))}<span>${esc(means(t)||I.count(t.b-t.a+1))}</span></b>${esc(BIS[0])}`;en=esc(sense(q)[0])}
+ else if(d){const f=k?P[k-1]:[0,0],g=P[k]||[];ar=esc(d[1].slice(f[0],g[0]))+(k==P.length?'\u00a0\u06dd'+String(q.v).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]):'');const[m,c]=sense(q);en=esc(m.slice(k?c[k-1]:0,c[k]))}
+ a.innerHTML=ar;e.innerHTML=en;e.lang=lang;el.i=i;el.k=k;el.late=!d;pips(el,i,k);size(el);
+ if(!d)need(t.s).then(()=>{if(el.i==i&&el.late){paint(el,i,el.k);fade(el,0,1,250)}},()=>{if(pos==i)say(I.noText)})}
+const fade=(el,a,b,ms)=>el.firstChild.animate([{opacity:a},{opacity:b}],{duration:calm.matches?1:ms,easing:b?'ease-out':'ease-in',fill:b?'none':'forwards'});
+// Changes the words of a slide in view: the old ones fade out completely before the new ones fade in.
+function reword(el,i,k){pips(el,i==el.i?i:el.i,i==el.i?k:el.k);if(el.next){el.next=[i,k];return}el.next=[i,k];
+ (el.out=fade(el,getComputedStyle(el.firstChild).opacity,0,120)).onfinish=()=>{paint(el,...el.next);fade(el,0,1,220)}}
+function put(n,i,k=0){let el=slots.get(n);if(el&&!el.next&&el.i==i&&el.k==k)return el;
+ if(!el){el=document.createElement('div');el.className='s';el.innerHTML='<div class="g"><div class="a" lang="ar"></div><div class="e"></div></div><nav class="p"></nav>';el.style.top=n*100+'%';el.setAttribute('aria-hidden','true');strip.append(el);slots.set(n,el)}
+ else if(seen(n)&&!drag&&!document.hidden){if(!el.next||el.next[0]!=i||el.next[1]!=k)reword(el,i,k);return el}
+ paint(el,i,k);return el}
+
+// Motion: a spring without overshoot pulls the strip to slot S. It starts from wherever the strip is and however fast it moves, so moves can interrupt each other at any time.
+// The curve is handed to the browser as one animation, which keeps it smooth while the page is busy. y is the resting place, in screens.
+let y=0,run=null;
+const lay=v=>strip.style.transform=`translate3d(0,${-v*100}%,0)`;
+const curve=t=>(run.x+(run.v+run.w*run.x)*t)*Math.exp(-run.w*t),since=()=>(run.a.currentTime||0)/1000;
+const where=()=>run?run.to+curve(since()):y;
+const pace=()=>{if(!run)return 0;const t=since();return(run.v-run.w*(run.v+run.w*run.x)*t)*Math.exp(-run.w*t)};
+const seen=n=>Math.abs(n-where())<.99;
+const halt=()=>{y=where();if(run){const a=run.a;run=null;lay(y);a.cancel()}};
+function glide(w,v=pace()){const x=where()-S;if(calm.matches||document.hidden||Math.abs(x)<.0005){halt();y=S;lay(y);rest();return}
+ if(v*x<0&&Math.abs(v)>w*Math.abs(x))v=-w*x;let T=.1;while(Math.abs((x+(v+w*x)*T)*Math.exp(-w*T))>.0006)T+=.02;
+ const old=run?.a,to=S,F=[];run={x,v,w,to};for(let i=0,n=Math.ceil(T*60);i<=n;i++)F.push({transform:`translate3d(0,${-(to+(i<n?curve(T*i/n):0))*100}%,0)`});
+ const a=run.a=strip.animate(F,{duration:T*1000,fill:'forwards'});old?.cancel();a.onfinish=()=>{if(run?.a!=a)return;run=null;y=to;lay(y);a.cancel();rest()}}
+// Once the strip is still: get the neighbours ready one at a time, drop the far ones, and count from slot 0 again now and then.
+let idle;
+function rest(){clearTimeout(idle);if(g?.way=='y')return;if(Math.abs(S)>60&&!run){for(const[n,el]of[...slots])slots.delete(n),el.n=n-S;for(const el of strip.children){slots.set(el.n,el);el.style.top=el.n*100+'%'}y-=S;S=0;lay(y)}
+ for(const[n,el]of slots)if(!seen(n)&&(Math.abs(n-S)>2||!Q[pos+n-S])){el.remove();slots.delete(n)}ready()}
+function ready(){clearTimeout(idle);idle=setTimeout(()=>{for(const d of[1,-1,2,-2]){const n=S+d,i=pos+d,el=slots.get(n);if(!Q[i]||seen(n)||el&&el.i==i&&el.k==0&&!el.next)continue;put(n,i);ready();return}},16)}
+// Shows the current verse: dir 1 or -1 moves the strip there, 0 changes the slide in place.
+let cur; // the slide of the current verse
+function show(dir,w,v){if(dir)S+=dir;const el=put(S,pos,part);if(cur!=el){cur?.classList.remove('cur');cur?.setAttribute('aria-hidden','true');cur=el;el.classList.add('cur');el.removeAttribute('aria-hidden')}
+ if(dir)glide(w||12,v);info();ready()}
+const SKY=[[0,'#05151a','#0d3a43'],[.4,'#072028','#14505a'],[.74,'#0c3440','#2c6670'],[.88,'#15424f','#5f4a5e'],[1,'#1c5260','#84505d']],mix=(a,b,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-f)+parseInt(b.substr(i,2),16)*f).toString(16).padStart(2,'0')).join('');
+// Two lines above the buttons: #segs is the current section with one piece per verse, #all is the whole surah with one piece per section.
+let drawn=null,cut=-1,skyT;
+// A new sky fades in on top of the old one, which is then removed.
+function sky(up,low,hills){const el=document.createElement('div');el.className='sky';el.style.cssText=`--up:${up};--low:${low}`;el.innerHTML=`<svg class="hills" viewBox="0 0 3600 240" preserveAspectRatio="xMidYMax slice">${[0,1200,2400].map(x=>`<use href="#${hills}" x="${x}"/>`).join('')}</svg>`;
+ const box=$('skies'),first=!box.childElementCount;box.append(el);if(first)return;el.animate([{opacity:0},{opacity:1}],{duration:calm.matches?1:1400,easing:'ease-in-out'}).onfinish=()=>{while(el.previousSibling)el.previousSibling.remove()}}
+function scene(){const t=item(),x=R[Q[pos].r];if(cut!=Q[pos].r){cut=Q[pos].r;$('segs').innerHTML=Q.slice(x.q0,x.q1+1).map(q=>`<i style="flex-grow:${q.t1-q.t0}"><u></u></i>`).join('')}
+ if(drawn==t)return;drawn=t;const f=T.indexOf(t)/(T.length-1),i=Math.max(1,SKY.findIndex(s=>s[0]>=f)),a=SKY[i-1],b=SKY[i],g=(f-a[0])/(b[0]-a[0]);
+ clearTimeout(skyT);$('veil').style.backgroundColor=mix(a[1],b[1],g);const to=()=>sky(mix(a[1],b[1],g),mix(a[2],b[2],g),t.city=='Mecca'?'mk':'md');if($('skies').firstChild)skyT=setTimeout(to,300);else to();
+ $('all').hidden=t.rs.length<2;$('all').innerHTML=t.rs.map(r=>`<i style="flex-grow:${A[R[r].id][0]}"><u></u></i>`).join('');const k=T.indexOf(t);need(t.s).then(()=>{for(const n of[T[k+1],T[k-1]])n&&need(n.s).catch(()=>{})}).catch(()=>{})}
+const put1=(el,k,v)=>{if(el['$'+k]!==v){el['$'+k]=v;el[k]=v}},bar=(e,f)=>{f=+f.toFixed(4);if(e&&e.f!==f){e.f=f;e.firstChild.style.transform=`scaleX(${f})`}};
+function info(){const q=Q[pos],t=item();scene();put1($('nm'),'textContent',named(t));
+ put1($('vn'),'textContent',(t.part?I.atPart(q.v,t.part,t.a,t.b):I.at(q.v,t.b))+(t.rs.length>1&&!t.part?' · '+I.atSec(q.r-t.rs[0]+1,t.rs.length):''));
+ put1($('pp'),'innerHTML',on?PAUSE:PLAY);$('pp').setAttribute('aria-label',on?I.pause:I.play);put1($('sp'),'textContent',speed+'×');
+ const L=[],v=x=>Q[x].v;if(each!=1)L.push(I.one+': '+I.of(Math.min(said+1,each),each));if(rg)L.push((rg.a==rg.b?v(rg.a):v(rg.a)+'–'+v(rg.b))+': '+I.of(Math.min(round+1,rg.n),rg.n));
+ put1($('rl'),'innerHTML',L.length?L.map(x=>`<span>${x}</span>`).join(''):I.repeat);$('rp').classList.toggle('on',L.length>0);$('rp').setAttribute('aria-label',L.length?I.repeat+'. '+L.join(', '):I.repeat);
+ const x=R[q.r];[...$('segs').children].forEach((e,i)=>{const k=x.q0+i;put1(e,'className',(k==pos?'now ':'')+(rg&&k>=rg.a&&k<=rg.b?'rg':''));if(k!=pos)bar(e,k<pos?1:0)});[...$('all').children].forEach((e,i)=>{if(t.rs[i]!=q.r)bar(e,t.rs[i]<q.r?1:0)});fill()}
+// How far the current verse, and the current section, have been played.
+function fill(){const q=Q[pos],c=clock(),now=loaded==q.n&&c>=q.t0&&c<=q.t1+.3?Math.min(c,q.t1):q.t0;bar($('segs').children[pos-R[q.r].q0],(now-q.t0)/(q.t1-q.t0));bar($('all').children[q.r-item().rs[0]],now/A[R[q.r].id][0])}
+let hush0;const say=m=>{clearTimeout(hush0);$('say').textContent=m;$('say').classList.add('on');hush0=setTimeout(()=>{$('say').classList.remove('on');hush0=setTimeout(()=>$('say').textContent='',300)},6000)};
+
+// ---- the audio ----
+// The server lets other sites play its files but not read them, so two players take turns: one plays, the other already holds the next verse.
+let au=$('au'),spare=new Audio(),held=0,loaded=-1,busy=0,swap=false,hold=false,timer,want=null,
+ tail=false; // the next verse is already on the screen while the last moment of this one is still playing
+spare.preload='auto';
+const clock=()=>au.currentTime+Q[pos].t0;
+const web=n=>'https://cdn.islamic.network/quran/audio/64/ar.alafasy/'+n+'.mp3';
+const load=n=>{if(n&&n!=held&&n!=loaded){held=n;spare.src=web(n);spare.load()}};
+// Plays the current slide from time t in its section (default: from its start).
+async function play(t){clearTimeout(soon);tail=false;const my=++busy,q=Q[pos];on=true;info();
+ if(loaded!=q.n||au.error){swap=true;au.pause();
+  if(held==q.n&&!spare.error){[au,spare]=[spare,au];held=loaded;loaded=q.n}else{loaded=q.n;au.src=web(q.n);au.load()}
+  if(au.readyState<1){const a=au,slow=setTimeout(()=>my==busy&&$('pp').classList.add('wait'),250),bad=await new Promise(r=>{a.addEventListener('loadedmetadata',()=>r(false),{once:true});a.addEventListener('error',()=>r(true),{once:true})});
+   clearTimeout(slow);if(my!=busy)return;if(bad)return lost()}}
+ swap=false;$('pp').classList.remove('wait');const to=Math.max(0,(t??q.t0)-q.t0);if(Math.abs(au.currentTime-to)>.02||au.ended)au.currentTime=to;au.playbackRate=speed;
+ try{await au.play()}catch(e){if(my==busy&&e.name!='AbortError'){if(au.error)lost();else{stop();say(e.name=='NotAllowedError'?I.tap:I.cant)}}return}
+ meta();awake();load(ahead())}
+const lost=()=>{loaded=-1;held=0;stop();say(I.noAudio)};
+// After a swipe or a button: hush now, and start the recitation when the new verse is in place. Quick moves in a row start it only once, at the end.
+let soon;const later=t=>{tail=false;if(document.hidden)return play(t);clearTimeout(soon);busy++;swap=true;au.pause();$('pp').classList.remove('wait');soon=setTimeout(()=>play(t),190)};
+const stop=()=>{on=tail=false;busy++;clearTimeout(soon);swap=false;au.pause();$('pp').classList.remove('wait');info()};
+const toggle=()=>{if(!Q.length)return;if(on)return stop();const q=Q[pos],c=clock(),t=want??(loaded==q.n&&c>=q.t0&&c<q.t1-.1?c:q.t0);want=null;play(t)};
+// The file needed next: the following verse, or the start of the range.
+const ahead=()=>Q[rg&&pos==rg.b?rg.a:pos+1]?.n;
+const loops=()=>Q[pos].v&&(each==0||said+1<each)||rg&&pos==rg.b&&(rg.n==0||round+1<rg.n);
+const LEAD=.22; // the next verse starts to move in this many seconds before the current one ends, in the silence after it
+function done(){ // the current verse has been heard to its end
+ if(Q[pos].v&&(each==0||said+1<each)){said++;again(pos);return}
+ said=0;
+ if(rg&&pos==rg.b){if(rg.n==0||round+1<rg.n){round++;again(rg.a);return}rg=null;round=0;keep()}
+ if(pos+1>=Q.length){stop();say(I.end);return}
+ const run=on&&!au.paused&&!au.ended;pos++;part=0;save();show(1,11);if(run){tail=true;meta()}else play()}
+function again(i){const back=i!=pos||part;pos=i;part=0;save();if(back)show(-1,11);else info();if(loaded==Q[pos].n&&!au.ended&&!au.paused){au.currentTime=0;meta()}else play()}
+function tick(){if(!Q.length||drag||swap||tail||au.seeking||loaded!=Q[pos].n)return;const q=Q[pos],t=clock(),end=q.t0+(au.duration>0&&au.duration<1e4?au.duration:q.t1-q.t0);
+ if(hold){fill();return} // a finger holds the slide: wait at the end of the verse
+ const lead=loops()||!Q[pos+1]?0:Math.min(LEAD*speed,(end-q.t0)/4);if(on&&lead&&!au.paused&&!au.ended&&t>=end-lead){done();return}
+ if(on&&t<q.t1+.2){let k=0;parts(q).forEach((p,i)=>{if(t>=q.t0+p[2]-.16)k=i+1});if(k!=part&&t>=q.t0){part=k;show(0)}}
+ fill();clearTimeout(timer);if(on&&!au.paused)timer=setTimeout(tick,Math.max(15,(end-lead-t)*1000/speed))}
+for(const a of[au,spare]){const when=(e,f)=>a.addEventListener(e,()=>{if(a==au&&Q.length)f()});
+ when('timeupdate',tick);
+ when('ended',()=>{if(tail){tail=false;if(on&&!swap)play();return}if(on&&!swap&&!hold&&loaded==Q[pos].n)done()});
+ when('pause',()=>{if(on&&au.paused&&!swap&&!au.ended&&!drag&&!hold&&(tail||loaded==Q[pos].n))stop()}); // paused by the phone, headphones or a call
+ when('play',()=>{if(!on&&loaded==Q[pos].n){on=true;info()}});
+ when('waiting',()=>on&&$('pp').classList.add('wait'));when('playing',()=>$('pp').classList.remove('wait')); // the connection is too slow for a moment
+ when('error',()=>{if(on&&!swap&&loaded>0)lost()})}
+(function loop(){if(on)tick();requestAnimationFrame(loop)})();
+// iPhones only allow later automatic playback once these two players have played inside a tap.
+const quiet='data:audio/wav;base64,'+btoa('RIFF\xb4\x01\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0data\x90\x01\0\0'+'\x80'.repeat(400));
+document.addEventListener('click',()=>{for(const a of[au,spare])if(!a.src){a.src=quiet;a.play().catch(()=>{})}},{capture:true,once:true});
+let lock=null;const awake=async()=>{try{if(on&&!lock&&document.visibilityState=='visible'){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}}catch{}};
+document.addEventListener('visibilitychange',awake);
+function meta(){if('mediaSession'in navigator)try{const q=Q[pos];navigator.mediaSession.metadata=new MediaMetadata({title:I.song(named(item()),q.v),artist:'Mishary Alafasy',album:'Quran playlist'})}catch{}}
+
+// ---- moving ----
+const save=()=>{const q=Q[pos];set('at',[item(q).s,q.v,R[q.r].id])},keep=()=>{set('each',each);set('range',rg&&{a:[item(Q[rg.a]).s,Q[rg.a].v],b:[item(Q[rg.b]).s,Q[rg.b].v],n:rg.n})};
+function go(i,dir,w,v){if(i<0||i>=Q.length)return;dir??=Math.sign(i-pos);const o=on;pos=i;part=0;said=0;want=null;
+ if(rg&&(i<rg.a||i>rg.b)){rg=null;round=0;keep()}
+ save();show(dir,w||14,v);if(o)later();else busy++}
+const verse=d=>go(pos+d,d),surah=d=>{const t=item(),k=T.indexOf(t);if(d<0&&pos>t.q0+1)return go(t.q0,-1);const n=T[k+d];if(n)go(n.q0,d)};
+$('pv').onclick=()=>verse(-1);$('nv').onclick=()=>verse(1);$('ps').onclick=()=>surah(-1);$('ns').onclick=()=>surah(1);$('pp').onclick=toggle;
+$('sp').onclick=()=>{const o=[1,1.25,1.5,.75];speed=o[(o.indexOf(speed)+1)%4];set('speed',speed);au.playbackRate=speed;info()};
+strip.onclick=e=>{const b=e.target.closest('.cur button');if(!b)return;const q=Q[pos];part=+b.dataset.p;const t=q.t0+(part?parts(q)[part-1][2]:0);show(0);if(on)play(t);else want=t};
+let beat=0;
+addEventListener('keydown',e=>{if(e.target.closest('dialog,input,select')||e.ctrlKey||e.metaKey||e.altKey)return;const f={ArrowUp:()=>verse(-1),ArrowDown:()=>verse(1),ArrowLeft:()=>surah(-1),ArrowRight:()=>surah(1),' ':toggle,k:toggle}[e.key];if(f&&Q.length){e.preventDefault();if(e.repeat&&(e.key==' '||e.timeStamp-beat<140))return;beat=e.timeStamp;f()}});
+// On the picture: a tap plays or pauses. A swipe takes hold of the strip, even while it is still moving, and letting go hands its speed to the spring.
+const st=$('stage');
+let g=null; // the touch in progress
+st.addEventListener('pointerdown',e=>{if(!e.isPrimary||!Q.length||e.button||e.target.closest('#tools,#lg'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,tap:!e.target.closest('button')&&Math.abs(where()-S)<.25,log:[]}});
+st.addEventListener('pointermove',e=>{if(e.pointerId!=g?.id)return;const h=st.clientHeight;
+ if(!g.way){const dx=Math.abs(e.clientX-g.x),dy=Math.abs(e.clientY-g.y);if(Math.max(dx,dy)<8)return;g.way=dy>=dx?'y':'x';if(g.way=='x')return;
+  st.setPointerCapture(g.id);hold=true;halt();clearTimeout(idle);g.y0=y;g.from=e.clientY;for(const d of[1,-1])if(Q[pos+d])put(S+d,pos+d)}
+ if(g.way=='x')return;g.log.push([e.timeStamp,e.clientY]);while(g.log.length>2&&e.timeStamp-g.log[0][0]>80)g.log.shift();
+ g.d=(g.from-e.clientY)/h;const soft=d=>.5*d/(.5+d),lo=S-(Q[pos-1]?1:0),hi=S+(Q[pos+1]?1:0);y=g.y0+g.d;if(y>hi)y=hi+soft(y-hi);if(y<lo)y=lo-soft(lo-y);lay(y)});
+for(const n of['pointerup','pointercancel'])st.addEventListener(n,e=>{if(e.pointerId!=g?.id)return;const k=g,h=st.clientHeight;g=null;
+ if(k.way!='y'){if(!k.way&&k.tap&&n=='pointerup')toggle();return}
+ hold=false;const a=k.log[0],b=k.log.at(-1),v=e.timeStamp-b[0]>70?0:(a[1]-b[1])/Math.max(8,b[0]-a[0])*1000/h,dir=Math.sign(k.d); // v: screens per second
+ if(n=='pointerup'&&Q[pos+dir]&&(v*dir>.55&&Math.abs(k.d)>.025||Math.abs(k.d)>.22&&v*dir>-.4)){go(pos+dir,dir,15,v);return}
+ glide(15,v);if(on&&!swap&&(au.paused||au.ended)&&loaded==Q[pos].n){done();if(on&&!swap&&!tail&&au.paused)play()}});
+// Mouse wheel or trackpad: one verse for each push.
+let wt,ws=0,wl=false;st.addEventListener('wheel',e=>{e.preventDefault();clearTimeout(wt);wt=setTimeout(()=>{ws=0;wl=false},140);if(wl||!Q.length||g)return;ws+=e.deltaY*(e.deltaMode?30:1);if(Math.abs(ws)>30){wl=true;verse(ws>0?1:-1)}},{passive:false});
+if(document.fullscreenEnabled){$('fs').hidden=false;$('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}
+// Drag the lower line to look through the verses of the section, or the upper one to look through the whole surah.
+const tr=$('track');let was=0,top0=false;
+const find=e=>{const hit=box=>{const c=[...box.children];let i=c.length-1;while(i&&c[i].getBoundingClientRect().left>e.clientX)i--;return i};if(!top0)return R[Q[pos].r].q0+hit($('segs'));
+ const k=hit($('all')),b=$('all').children[k].getBoundingClientRect(),x=R[item().rs[k]],s=A[x.id][0]*Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));let i=x.q0;while(i<x.q1&&Q[i].t1<=s)i++;return i};
+const seek=e=>{const i=find(e);if(i!=pos){pos=i;part=0;show(0)}};let last=null; // at most one step for each frame
+tr.addEventListener('pointerdown',e=>{if(!Q.length)return;tr.setPointerCapture(e.pointerId);was=pos;drag=true;clearTimeout(soon);busy++;swap=false;au.pause();top0=!$('all').hidden&&e.clientY<($('all').getBoundingClientRect().bottom+$('segs').getBoundingClientRect().top)/2+1;tr.classList.toggle('up',top0);seek(e)});
+tr.addEventListener('pointermove',e=>{if(!drag)return;if(!last)requestAnimationFrame(()=>{const l=last;last=null;if(drag&&l)seek(l)});last=e});
+for(const n of['pointerup','pointercancel'])tr.addEventListener(n,()=>{if(!drag)return;if(last)seek(last);last=null;drag=false;tr.classList.remove('up');const i=pos;pos=was;go(i,0)});
+if('mediaSession'in navigator)for(const[k,f]of[['play',()=>on||toggle()],['pause',()=>on&&stop()],['nexttrack',()=>verse(1)],['previoustrack',()=>verse(-1)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+const sizes=()=>{size(cur);for(const el of slots.values())if(el!=cur)size(el)};let rs,sl;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{sizes();if($('siz').open)sliders()},60)});
+
+// ---- all surahs ----
+const open=new Set(),// names are compared without the letters that a Latin or Russian keyboard lacks
+ plain=s=>s.toLowerCase().replace(/[әғқңөұүһіёй]/g,c=>'агкноуухиеи'['әғқңөұүһіёй'.indexOf(c)]).replace(/[^a-zа-я]/g,'');
+function inner(t,v){return(t.notes?`<p>${esc(lang=='en'?t.notes.text:t.notes[lang])} ${t.notes.links.map(([k,u])=>`<a href="${esc(u)}">${esc(k)}</a>`).join(', ')}</p>`:'')+t.rs.map((r,i)=>{const x=R[r];if(v&&(v<x.a||v>x.b))return'';
+ return`<button class="sec" data-q="${x.q0}">${t.rs.length>1?I.sec(i+1):I.first}<small>${I.span(x.a,x.b)}</small></button><div class="vs">${Array.from({length:x.b-x.a+1},(_,j)=>{const q=x.q1-(x.b-x.a)+j;return`<button data-q="${q}" class="${q==pos||Q[q].v==v?'on':''}">${Q[q].v}</button>`}).join('')}</div>`}).join('')}
+function rows(){const s=$('find').value.trim().toLowerCase(),m=s.match(/^(\d+)(?::(\d+))?$/),v=m&&+m[2],now=item();let city='';
+ $('rows').innerHTML=T.map((t,i)=>{if(s&&!(m?t.s==m[1]&&(!v||v>=t.a&&v<=t.b):plain(s)&&[t.name,t.en,...t.ru,...t.kk].some(x=>plain(x).includes(plain(s)))||t.ar.includes(s)))return'';
+  const o=v||open.has(i),h=t.city!=city?`<h3>${I.city[city=t.city]}</h3>`:'';
+  return h+`<div class="it ${t==now?'cur':''}" data-i="${i}"><div class="row"><button class="pick" data-q="${t.q0}"><i>${i+1}</i><span><b>${esc(named(t))}</b><small>${means(t)?esc(means(t))+' · ':''}${t.part?I.span(t.a,t.b):I.count(t.b)}</small></span><span lang="ar" dir="rtl">${esc(t.ar)}</span></button><button class="more" aria-expanded="${!!o}" aria-label="${esc(I.more(label(t)))}">${DOWN}</button></div><div class="in">${o?inner(t,v):''}</div></div>`}).join('')||`<p>${I.none}</p>`}
+function openList(){if(!Q.length)return;open.clear();open.add(T.indexOf(item()));$('find').value='';rows();$('list').showModal();const c=$('rows').querySelector('.cur');c?.scrollIntoView({block:'start'});const v=c?.querySelector('.vs .on');if(v&&v.getBoundingClientRect().bottom>$('list').getBoundingClientRect().bottom-40)v.scrollIntoView({block:'center'})}
+$('now').onclick=$('ls').onclick=openList;$('find').addEventListener('input',rows);
+const shut=d=>{if(!d.open||d.classList.contains('bye'))return;d.classList.add('bye');setTimeout(()=>{d.close();d.classList.remove('bye')},calm.matches?0:190)};
+$('rows').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.q){shut($('list'));go(+b.dataset.q);if(!on)toggle();return}
+ const d=b.closest('.it'),i=+d.dataset.i,o=!open.has(i);o?open.add(i):open.delete(i);b.setAttribute('aria-expanded',o);d.lastElementChild.innerHTML=o?inner(T[i]):''};
+for(const d of document.querySelectorAll('dialog')){let out;d.addEventListener('pointerdown',e=>out=e.target==d);d.addEventListener('click',e=>{if(e.target==d&&out||e.target.closest('[data-x]'))shut(d)});d.addEventListener('cancel',e=>{e.preventDefault();shut(d)})}
+
+// ---- text size ----
+function sliders(){for(const i of[$('sa'),$('se')]){const l=lim(i.dataset.k);i.min=l.min;i.max=l.max;i.value=l.v;i.style.setProperty('--f',(l.v-l.min)/(l.max-l.min));i.nextElementSibling.textContent=l.v}}
+$('aa').onclick=()=>{if(!cur)return;sliders();$('siz').showModal()};
+for(const i of[$('sa'),$('se')])i.addEventListener('input',()=>{px[i.dataset.k]=+i.value;set('size',px);sliders();size(cur);clearTimeout(sl);sl=setTimeout(sizes,200)});
+$('s0').onclick=()=>{px={};set('size',px);sliders();sizes()};
+
+// ---- language ----
+$('lg').onclick=()=>$('lan').showModal();
+$('ln').onclick=e=>{const b=e.target.closest('button');if(!b)return;speak(b.dataset.k);shut($('lan'))};
+document.fonts.addEventListener?.('loadingdone',()=>{if(cur)sizes()});
+
+// ---- repeat ----
+const N=[1,2,3,5,10,0];
+function rep(){const t=item(),x=rg||{a:Q[pos].v?pos:pos+1,b:Q[pos].v?pos:pos+1,n:1},opt=i=>{let h='';for(let q=t.q1-(t.b-t.a);q<=t.q1;q++)h+=`<option value="${q}"${q==i?' selected':''}>${Q[q].v}</option>`;return h};
+ $('ea').innerHTML=N.map(n=>`<button data-n="${n}" ${n?'':`aria-label="${I.ever}"`} class="${n==each?'on':''}">${n==1?I.once:n?n+'×':'∞'}</button>`).join('');
+ $('rn').innerHTML=N.map(n=>`<button data-n="${n}" ${n?'':`aria-label="${I.ever}"`} class="${(rg?rg.n:1)==n?'on':''}">${n==1?I.off:n?n+'×':'∞'}</button>`).join('');
+ $('rh').textContent=I.range(named(t));$('ra').innerHTML=opt(x.a);$('rb').innerHTML=opt(x.b);
+ const v=i=>Q[i].v;$('rx').textContent=rg?I.will(v(rg.a),v(rg.b),rg.n):I.pick;info()}
+function range(a,b,n){if(b<a)b=a;rg=n==1?null:{a,b,n};round=0;said=0;keep();if(rg&&(pos<a||pos>b))go(a);rep()}
+$('rp').onclick=()=>{if(Q.length){rep();$('rep').showModal()}};
+$('ea').onclick=e=>{const b=e.target.closest('button');if(!b)return;each=+b.dataset.n;said=0;keep();rep()};
+$('rn').onclick=e=>{const b=e.target.closest('button');if(b)range(+$('ra').value,+$('rb').value,+b.dataset.n)};
+const times=()=>rg?rg.n:3;$('ra').onchange=()=>range(+$('ra').value,Math.max(+$('ra').value,+$('rb').value),times());$('rb').onchange=()=>range(Math.min(+$('ra').value,+$('rb').value),+$('rb').value,times());
+$('r1').onclick=()=>{const x=R[Q[pos].r];range(x.q1-(x.b-x.a),x.q1,times())};$('r2').onclick=()=>{const t=item();range(t.q1-(t.b-t.a),t.q1,times())};
+
+// ---- start ----
+let BIS=['',''];words();
+(async()=>{try{
+ let f1;[T,A,f1]=await Promise.all([...['surahs.json','audio.json'].map(f=>fetch(f).then(r=>r.json())),text(1)]);BIS=[f1[0][1],f1[0][2]];
+ const nv=[];for(const t of T)nv[t.s]=Math.max(nv[t.s]||0,t.rukus.at(-1)[1]);const upto=[0,0];for(let s=1;s<115;s++)upto[s+1]=upto[s]+nv[s];
+ for(const t of T){t.rs=[];t.q0=Q.length;t.len=0;t.a=t.rukus[0][0];t.b=t.rukus.at(-1)[1];
+  t.rukus.forEach(([a,b],i)=>{const id=t.ids?t.ids[i]:t.s+'-'+(i+1),[L,st]=A[id],r=R.length;t.rs.push(r);t.len+=L;const x={t,a,b,id,q0:Q.length};R.push(x);
+   if(st[0]>1)Q.push({r,v:0,n:1,t0:0,t1:st[0]});st.forEach((s,k)=>Q.push({r,v:a+k,n:upto[t.s]+a+k,t0:s,t1:st[k+1]??L}));x.q1=Q.length-1});t.q1=Q.length-1}
+ const w=(s,v)=>Q.findIndex(q=>q.v==v&&item(q).s==s),p=get('at'),g=get('range');
+ if(p)pos=Math.max(0,p[1]?w(p[0],p[1]):Q.findIndex(q=>!q.v&&R[q.r].id==p[2]));
+ if(g){const a=w(...g.a),b=w(...g.b);if(a>=0&&b>=a&&item(Q[a])==item(Q[b])&&pos>=a&&pos<=b)rg={a,b,n:g.n}}
+ await document.fonts.load('40px Hafs','بسم').catch(()=>{});show(0);document.fonts.ready.then(sizes);
+}catch(e){console.error(e);[$('nm').textContent,$('vn').textContent]=I.broken}})();
+}</script></body></html>
