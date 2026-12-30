@@ -107,6 +107,7 @@ class _TapState extends State<Tap> {
   @override
   Widget build(BuildContext context) => Semantics(
       button: true,
+      enabled: widget.onTap != null,
       label: widget.label,
       toggled: widget.on,
       excludeSemantics: widget.label != null,

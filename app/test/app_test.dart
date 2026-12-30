@@ -11,6 +11,7 @@ void main() {
   testWidgets('listens from verse to verse, swipes, and remembers the place', (t) async {
     final a = await App.start(t), r = a.r;
     expect(r.q.v, 0); // the opening bismillah
+    expect(t.getSemantics(find.bySemanticsLabel('Memorize')), isSemantics(isButton: true, isEnabled: true, isToggled: false));
     await a.shot('01-start');
     await a.tap('Play');
     expect(r.on, true);
