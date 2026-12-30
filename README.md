@@ -25,3 +25,7 @@ For personal, non-commercial use.
 - **Interface fonts:** Onest and Readex Pro, SIL Open Font License 1.1.
 
 The recitation and the translations belong to their owners.
+
+## Voice check (trial)
+
+`voice.html` checks a recitation from memory on the device itself. `voice.js` is [Tilawa](https://github.com/yazinsai/tilawa) (`@tilawa/core` 3.1.0) with onnxruntime-web 1.30.0, both MIT, bundled unchanged; its models load from tilawa.dev, and its usage reports are turned off.

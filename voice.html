@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Voice check trial</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#1b0811"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Readex Pro";src:url(f/readex-latin.woff2) format("woff2");font-weight:300 600;font-display:swap}
+@font-face{font-family:Hafs;src:url(hafs.ttf);font-display:swap}
+:root{color-scheme:dark;--ink:#fdf1ee;--soft:#dcb9bd;--bar:#1b0811;--land:#2c0f1c;--line:#ffffff2b;--hot:#ff9a86}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:linear-gradient(#05151a,#0d3a43 70%,var(--land));color:var(--ink);font:400 16px/1.45 "Readex Pro",system-ui,sans-serif;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:640px;margin:0 auto;padding:16px 16px 24px}h1{font-size:24px;line-height:1.15;font-weight:600;margin:0 0 6px}p{margin:0 0 12px}.soft{color:var(--soft);font-size:14px}a{color:inherit}
+button,select{font:inherit;color:inherit;background:#ffffff12;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 14px}option{color:#111}select{width:100%;font-size:16px;margin:4px 0 14px}
+button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#q{direction:rtl;text-align:center;font:30px/2 Hafs,serif;margin:8px 0 12px}#q span{border-radius:6px}
+#q .h{color:transparent;background:linear-gradient(#ffffff5c,#ffffff5c) 50% 74%/calc(100% - .12em) 2px no-repeat}#q .bad{color:#ff8d8d;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.35em}#q i{font-style:normal;color:var(--soft)}
+#res{scroll-margin:80px}#msg{min-height:3em;text-align:center;font-weight:600}#lv{height:6px;border-radius:3px;background:#ffffff22;overflow:hidden;margin:0 0 14px}#lv u{display:block;height:100%;width:0;background:#5fd19c}
+footer{position:sticky;bottom:0;background:var(--bar);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}footer div{max-width:608px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+#go{background:var(--ink);color:var(--bar);font-weight:600;min-height:52px}#go.on{background:#a8323c;color:#fff}#go:disabled{opacity:.6}
+pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;background:#0000003d;border-radius:12px;padding:12px;user-select:text;-webkit-user-select:text}[hidden]{display:none!important}
+</style></head><body><main>
+<h1>Voice check trial</h1>
+<p class="soft">Pick a passage you know, press the button and recite from memory. Words appear as they are heard. The first time it downloads about 50 MB, so use Wi-Fi. Your voice stays on this device.</p>
+<label class="soft" for="w">Passage</label><select id="w"></select>
+<div id="lv" hidden><u></u></div><p id="msg" role="status"></p><div id="q" lang="ar"></div>
+<div id="res" hidden><p class="soft">Results to send back:</p><pre id="out"></pre></div>
+<p class="soft">It checks which words you said, not tajweed, and it can be wrong. Listening is done by <a href="https://github.com/yazinsai/tilawa">Tilawa</a> (MIT licence), with text from <a href="https://tanzil.net">Tanzil</a>. <a href="./">Back to the playlist</a></p>
+</main><footer><div><button id="go">Start reciting</button><button id="cp" hidden>Copy results</button></div></footer>
+<script type="module">
+const $=i=>document.getElementById(i),L=[['Al-Fatiha',1,1,7],['Al-Ikhlas',112,1,4],['Al-Falaq',113,1,5],['An-Nas',114,1,6],['Al-Kawthar',108,1,3],['Al-Asr',103,1,3],['Al-Masad',111,1,5],['Al-Alaq 1–5',96,1,5],['Ayat al-Kursi (2:255)',2,255,255],['Al-Mulk 1–5',67,1,5]];
+$('w').innerHTML=L.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
+let words=[],T=null,lib=null,mic=null,ses=null,busy=false,facts={};const say=t=>$('msg').textContent=t,ar=n=>String(n).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[c]);
+const P=()=>L[$('w').value];
+async function draw(){const[n,s,a,b]=P(),d=await(await fetch('t/'+s+'.json')).json();words=[];const q=$('q');q.replaceChildren();
+ for(let v=a;v<=b;v++){let k=0;for(const t of d[v-1][1].split(/\s+/).filter(Boolean)){const e=document.createElement('span');e.textContent=t;e.className='h';if(/[\u0621-\u064a\u0671]/.test(t))words.push({v,k:++k,e});q.append(e,' ')}const i=document.createElement('i');i.textContent='\u06dd'+ar(v)+' ';q.append(i)}}
+const at=(v,k)=>words.findIndex(w=>w.v==v&&w.k==k);
+async function begin(){busy=true;$('go').disabled=true;$('res').hidden=$('cp').hidden=true;await draw();const[n,s,a,b]=P();
+ let far=-1,lag=0,lagEnd=0,bytes=null,quiet;const jumps=[];ses=T.startMemorization({surah:s,fromAyah:a,toAyah:b},{confirm:{after:'next-word'}});let t0=0;
+ const done=()=>{clearTimeout(quiet);quiet=setTimeout(finish,1500)};
+ ses.subscribe(e=>{if(e.type=='position'){if(t0){lagEnd=(performance.now()-t0-ses.now())/1000;lag=Math.max(lag,lagEnd)}const o=e.observed[0];if(e.state!='locked'||!o||o.word.surah!=s)return;const i=o.word.ayah>b?words.length-1:at(o.word.ayah,o.word.word);const st=o.span&&o.span.start.ayah<=b?at(o.span.start.ayah,o.span.start.word):i;if(st>far+1)jumps.push([far+1,st-1]);if(i>far){for(let j=far+1;j<=i;j++)words[j].e.classList.remove('h');far=i;say('')}if(far==words.length-1&&!quiet)done()}
+  else if(e.type=='checker'&&e.location){const i=at(e.location.ayah,e.location.word);if(i<0)return;if(e.state=='confirmed'||e.due)words[i].e.classList.add('bad');if(e.state=='resolved'||e.state=='uncertain')words[i].e.classList.remove('bad');}});
+ const db={v:-90};mic=await T.listen(ses,{prepared:pre,onLevel:x=>{if(!t0)t0=performance.now();db.v=Math.max(x,db.v-2);$('lv').firstChild.style.width=Math.min(100,Math.max(0,(db.v+70)*1.7))+'%';db.top=Math.max(db.top??-90,x)}});pre=null;
+ $('lv').hidden=false;$('go').disabled=false;$('go').textContent='Stop';$('go').classList.add('on');say('Listening. Recite '+n+' from the start.');busy=false;const start=performance.now();
+ finish=async()=>{if(!mic)return;const m=mic;mic=null;clearTimeout(quiet);$('go').disabled=true;say('Checking…');const e0=performance.now();await m.stop();const M=ses.mistakes().filter(x=>x.location?.ayah>=a&&x.location.ayah<=b);
+  let miss=0;for(const x of M){const i=at(x.location.ayah,x.location.word);if(i<0)continue;let to=i;if(x.errorClass=='skipped_passage'){const g=jumps.find(g=>i>=g[0]&&i<=g[1]);to=g?g[1]:words.findLastIndex(w=>w.v==words[i].v)}for(let j=i;j<=to;j++)words[j].e.classList.add('bad');miss+=to-i+1}const all=far==words.length-1;for(const w of words)w.e.classList.remove('h');if(far>=0)for(let j=far+1;j<words.length;j++)words[j].e.classList.add('bad');
+  $('lv').hidden=true;$('go').disabled=false;$('go').textContent='Recite again';$('go').classList.remove('on');
+  say(far<0?'I could not follow. Try again closer to the phone.':all&&!M.length?'All words heard.':!all?`Heard ${far+1} of ${words.length} words.`:`${miss} ${miss==1?'word':'words'} to look at.`);
+  $('out').textContent=[n,`words heard: ${far+1} of ${words.length}`,`mistakes: ${M.map(x=>x.errorClass+' '+x.location.ayah+':'+x.location.word).join(', ')||'none'}`,`recited for: ${((e0-start)/1000).toFixed(1)} s`,`largest delay: ${lag.toFixed(1)} s, at the end: ${lagEnd.toFixed(1)} s, final check: ${((performance.now()-e0)/1000).toFixed(1)} s`,`loudest: ${Math.round(db.top??-90)} dB, microphone: ${m.sampleRate} Hz`,`loading: ${facts.load} s${facts.cache?' (saved)':''}, runs on: ${T.model.backend}`,navigator.userAgent].join('\n');$('res').hidden=$('cp').hidden=false}}
+let finish=()=>{},pre=null;
+const loading=import('./voice.js').then(m=>lib=m).catch(()=>say('The page did not load fully. Open it again.'));
+$('go').onclick=async()=>{if(busy)return;if(mic)return finish();if(!lib)return say('One moment, then press again.');
+ // iPhones open the microphone only inside the tap, so it comes before everything else
+ try{pre=lib.prepareMicrophone();busy=true;$('go').disabled=true;
+  if(!T){const t=performance.now();say('Downloading…');let c=true;T=await lib.createTilawa({telemetry:false,onProgress:p=>{c&&=p.fromCache;say(p.stage=='warmup'?'Getting ready…':p.stage=='model'?`Downloading… ${Math.round(p.fraction*100)}%`:'Downloading…')}});facts={load:((performance.now()-t)/1000).toFixed(1),cache:c}}
+  await begin()}
+ catch(e){pre?.release();pre=null;mic=null;busy=false;$('go').disabled=false;$('go').textContent='Try again';$('go').classList.remove('on');say(e.reason=='denied'||e.cause?.name=='NotAllowedError'?'Allow the microphone for this site, then try again.':'It did not start.');$('out').textContent=[e.name,e.message,e.cause?.message,navigator.userAgent].filter(Boolean).join('\n');$('res').hidden=$('cp').hidden=false}};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('out').textContent);$('cp').textContent='Copied'}catch{getSelection().selectAllChildren($('out'))}setTimeout(()=>$('cp').textContent='Copy results',1500)};
+$('w').onchange=()=>{if(!mic&&!busy){say('');$('res').hidden=$('cp').hidden=true;draw()}};draw();
+</script></body></html>
