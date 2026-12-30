@@ -37,3 +37,7 @@ The voice model is fetched as soon as the page has opened, so the microphone ans
 ## Home screen
 
 The page offers to be added to the home screen, at most once in 30 days, and from a button at the end of the surah list. Chrome, Edge and Samsung Internet show their own install question; Safari and Firefox do not let a page do that, so the steps are shown. `sw.js` keeps a copy of the page's own files for when there is no connection.
+
+## Settings
+
+The gear holds the text sizes and what Memorize checks: the words only, or the words and tajweed (Tilawa's Pronunciation Mode). Tajweed hints are shown in blue and never change how a verse is marked.
