@@ -106,7 +106,9 @@ void main() {
     expect(r.m.learn, isNotEmpty);
     await a.tap('By heart');
     await a.shot('06-heart');
-    await a.tap('Paradise and Hell');
+    // The passage behind the sheet may be shown under the same topic: tap the one on the sheet.
+    await t.tap(find.bySemanticsLabel(RegExp('^Paradise and Hell, ')));
+    await a.run(.6);
     expect(r.m.pick, [3]);
     await a.tap('Done');
     await a.tap('TikTok mode');
