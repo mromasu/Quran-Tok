@@ -4,11 +4,13 @@ A listening player for the whole Quran: one verse per slide, in revelation order
 
 For personal, non-commercial use.
 
-## For you and By heart
+## For you and Memorize
 
-- **Test me** hides the verses of the section on the screen. Show a verse word by word or at once, then say whether you knew it.
+Two switches at the top. With both off, the playlist is in revelation order.
+
+- **Memorize** shows the whole section with every word hidden. Tap the microphone and recite: words appear as they are heard, and each verse is marked. A mark can be corrected by tapping the verse's number, and without a microphone the text can be shown and marked by hand.
 - A verse you knew counts as known by heart. It fades with time and comes back to be checked after 1 day, 6 days, then longer and longer (the SM-2 method). A forgotten verse is learned again.
-- **For you** chooses the next passage: checks that are due, passages being learned, then new ones that fit the listener's level, topics, and what they already know or have heard. About one in six comes from a topic they have not taken up. `feed.js` holds these rules, `feed.json` the passages. Everything it learns stays on the device.
+- **For you** chooses the next passage. While listening these are passages that fit the listener's level, topics, and what they already know or have heard. With Memorize on, checks that are due come first, then passages being learned, then new ones. About one in six comes from a topic they have not taken up. `feed.js` holds these rules, `feed.json` the passages. Everything it learns stays on the device.
 
 ## Sources
 
@@ -26,6 +28,6 @@ For personal, non-commercial use.
 
 The recitation and the translations belong to their owners.
 
-## Voice check (trial)
+## Voice check
 
-`voice.html` checks a recitation from memory on the device itself. `voice.js` is [Tilawa](https://github.com/yazinsai/tilawa) (`@tilawa/core` 3.1.0) with onnxruntime-web 1.30.0, both MIT, bundled unchanged; its models load from tilawa.dev, and its usage reports are turned off.
+The recitation is checked on the device itself. `voice.html` is the first trial page. `voice.js` is [Tilawa](https://github.com/yazinsai/tilawa) (`@tilawa/core` 3.1.0) with onnxruntime-web 1.30.0, both MIT, bundled unchanged; its models load from tilawa.dev, and its usage reports are turned off.
