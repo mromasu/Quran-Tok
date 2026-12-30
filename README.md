@@ -4,13 +4,13 @@ A listening player for the whole Quran: one verse per slide, in revelation order
 
 For personal, non-commercial use.
 
-## For you and Memorize
+## TikTok mode and Memorize
 
-Two switches at the top. With both off, the playlist is in revelation order.
+Two switches, one at the top and one at the lower right. With both off, the playlist is in revelation order.
 
 - **Memorize** shows the whole section with every word hidden. Tap the microphone and recite: words appear as they are heard, and each verse is marked. A mark can be corrected by tapping the verse's number, and without a microphone the text can be shown and marked by hand.
 - A verse you knew counts as known by heart. It fades with time and comes back to be checked after 1 day, 6 days, then longer and longer (the SM-2 method). A forgotten verse is learned again.
-- **For you** chooses the next passage. While listening these are passages that fit the listener's level, topics, and what they already know or have heard. With Memorize on, checks that are due come first, then passages being learned, then new ones. About one in six comes from a topic they have not taken up. `feed.js` holds these rules, `feed.json` the passages. Everything it learns stays on the device.
+- **TikTok mode** chooses the next passage. While listening these are passages that fit the listener's level, topics, and what they already know or have heard. With Memorize on, checks that are due come first, then passages being learned, then new ones. About one in six comes from a topic they have not taken up. `feed.js` holds these rules, `feed.json` the passages. Everything it learns stays on the device.
 
 ## Sources
 
@@ -20,7 +20,7 @@ Two switches at the top. With both off, the playlist is in revelation order.
 - **Russian:** Elmir Kuliev, text from [Tanzil](https://tanzil.net/trans/).
 - **Kazakh:** Khalifa Altai Charity Foundation edition, with scanning errors mended; 2:228 and 2:281 are from Khalifa Altai's 1991 translation ([QuranEnc](https://quranenc.com/en/browse/kazakh_altai/1), V1.0.0).
 - **Recitation:** Mishary Rashid Alafasy ([official app](https://www.alafasy.co)), streamed from [alquran.cloud](https://alquran.cloud/terms-and-conditions), which allows personal and educational use. 37:152 and 78:40 come from [EveryAyah](https://everyayah.com), which has corrected versions of them. No recordings are stored here.
-- **Passages in "For you":** the divisions of al-Tafsir al-Munir by Wahba al-Zuhayli (verse ranges only).
+- **Passages in TikTok mode:** the divisions of al-Tafsir al-Munir by Wahba al-Zuhayli (verse ranges only).
 - **Topics:** two printed topic indexes of the Quran, data by the University of Leeds (Qurany) and Tarteel's Quranic Universal Library, CC BY 4.0; al-Ghazali's Jawahir al-Quran. Grouping them into 16 topics is this site's own.
 - **Which passages belong together:** [QurSim](https://aclanthology.org/L12-1051/) by Abdul-Baquee Sharaf and Eric Atwell, University of Leeds, from the commentary of Ibn Kathir. The direction, earlier to later, follows the order of revelation.
 - **Levels:** Meccan before Medinan, law last (after Bukhari 4993); the exact rule is this site's own.
