@@ -31,3 +31,9 @@ The recitation and the translations belong to their owners.
 ## Voice check
 
 The recitation is checked on the device itself. `voice.html` is the first trial page. `voice.js` is [Tilawa](https://github.com/yazinsai/tilawa) (`@tilawa/core` 3.1.0) with onnxruntime-web 1.30.0, both MIT, bundled unchanged; its models load from tilawa.dev, and its usage reports are turned off.
+
+The voice model is fetched as soon as the page has opened, so the microphone answers at once. Browsers that ask to save data load it on the first use instead.
+
+## Home screen
+
+The page offers to be added to the home screen, at most once in 30 days, and from a button at the end of the surah list. Chrome, Edge and Samsung Internet show their own install question; Safari and Firefox do not let a page do that, so the steps are shown. `sw.js` keeps a copy of the page's own files for when there is no connection.
